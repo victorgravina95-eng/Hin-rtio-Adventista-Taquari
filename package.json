@@ -1,3 +1,4 @@
+
 {
   "name": "hinario-adventista-taquari",
   "productName": "Hinário Adventista Taquari",
@@ -70,8 +71,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "iasd-taquari",
-        "repo": "hinario-adventista-taquari"
+        "owner": "victorgravina95-eng",
+        "repo": "Hin-rtio-Adventista-Taquari"
       }
     ]
   },
