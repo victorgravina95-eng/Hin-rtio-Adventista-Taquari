@@ -1,0 +1,4356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hinário Adventista Taquari</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17232d;--muted:#71808c;--green:#176b4b;--green2:#e7f3ed;--line:#e3e9ed;--shadow:0 12px 35px rgba(22,40,52,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#187451 0%,#12583d 55%,#0e4731 100%);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 6px 24px rgba(10,36,26,.18);padding:16px 28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;min-height:94px;position:relative}
+.header-left{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.brand{display:flex;align-items:center;justify-content:flex-start;gap:16px;text-align:left;grid-column:1;grid-row:1}
+.logo{width:54px;height:54px;padding:7px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;flex:none;backdrop-filter:blur(6px)}
+.logo img{width:100%;height:100%;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+h1{font-size:25px;line-height:1.15;margin:0;font-weight:780;letter-spacing:-.4px;white-space:nowrap;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+
+.folder-top-btn{justify-self:end;grid-column:3;grid-row:1;width:46px;height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:13px;cursor:pointer;position:relative;overflow:hidden;transition:background .16s,transform .14s,border-color .16s;user-select:none;flex:none}
+.folder-top-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.folder-top-btn svg{width:25px;height:25px;pointer-events:none;flex:none;stroke:#fff}
+.folder-top-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+.folder-top-btn:focus-within{outline:3px solid #176b4b55;outline-offset:2px}
+.screen-select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:13px;font-weight:600;outline:none}
+.screen-select:focus{border-color:var(--green)}
+.detect-btn{width:100%;background:var(--green2);color:var(--green);border:1px solid #cde4d8;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.detect-btn:hover{filter:brightness(.96)}
+
+main{max-width:1160px;margin:28px auto;padding:0 22px}
+.welcome{margin-bottom:18px}
+.welcome h2{font-size:24px;margin:0 0 4px}
+.welcome p{color:var(--muted);margin:0;font-size:14px}
+.toolbar{display:flex;gap:10px;align-items:center;margin:20px 0 14px;flex-wrap:wrap}
+.library-tabs{display:flex;align-items:stretch;gap:10px;margin:0 0 10px;flex:none;flex-wrap:wrap}
+.library-tab-group{position:relative;display:inline-flex;align-items:stretch;min-height:76px;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;overflow:visible;transition:border-color .14s ease,background .14s ease;box-shadow:0 2px 6px rgba(15,28,38,.04)}
+.library-tab-group:hover{border-color:#b8c7d1}
+.library-tab-group.active{background:var(--green);border-color:var(--green);box-shadow:0 4px 12px rgba(23,107,75,.22)}
+.library-tab{min-height:76px;padding:9px 18px;border:0;background:transparent;color:var(--ink);border-radius:10px 0 0 10px;font-size:15px;font-weight:750;letter-spacing:-.1px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.library-tab.solo{border-radius:10px;padding:9px 20px}
+.library-tab-group.active .library-tab{color:#fff}
+.tab-badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef3f6;color:#51626e}
+.library-tab-group.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
+.tab-dots-btn{min-height:76px;padding:0 13px;border:0;border-left:1px solid var(--line);background:transparent;color:#5c6d79;font-size:18px;font-weight:800;border-radius:0 10px 10px 0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.tab-dots-btn:hover{background:rgba(0,0,0,.05)}
+.library-tab-group.active .tab-dots-btn{color:#fff;border-left-color:rgba(255,255,255,.25)}
+.library-tab-group.active .tab-dots-btn:hover{background:rgba(255,255,255,.14)}
+.tab-popover{position:absolute;left:0;top:calc(100% + 6px);min-width:195px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(17,35,45,.2);padding:5px;z-index:1350;display:flex;flex-direction:column;gap:2px}
+.tab-popover-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 11px;border-radius:9px;background:transparent;color:var(--ink);font-size:13px;font-weight:650}
+.tab-popover-item:hover{background:var(--green2);color:var(--green)}
+.tab-popover-item.danger{color:#b42318}
+.tab-popover-item.danger:hover{background:#fdecea;color:#b42318}
+.library-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.library-action{padding:9px 13px;border-radius:10px;background:#edf4f0;color:var(--green);border:1px solid #d5e7dd;font-size:12.5px;font-weight:700}
+.library-action:disabled{opacity:.4;cursor:not-allowed}
+.refresh-btn{height:36px!important;padding:0 11px!important;font-size:12px!important;border-radius:9px!important}
+body.night-mode .library-tab-group{background:#1a2430;border-color:#2c3c4e}
+body.night-mode .library-tab-group.active{background:var(--green);border-color:var(--green)}
+body.night-mode .tab-badge{background:#243344;color:#b6c6d6}
+body.night-mode .library-tab-group.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
+body.night-mode .tab-dots-btn{color:#9eb0c2;border-left-color:#2c3c4e}
+body.night-mode .tab-popover{background:#1a2430;border-color:#2c3c4e}
+body.night-mode .tab-popover-item.danger:hover{background:#3a1d20;color:#ff8b82}
+.refresh-btn{background:var(--green);color:#fff;white-space:nowrap}
+.song-actions{display:flex;gap:5px;align-items:center;flex:none}
+.edit-item-btn{width:38px;height:38px;padding:0;border-radius:10px;background:#f0f3f5;color:#40515d;font-size:22px;line-height:1}
+.edit-item-btn:hover{background:#e4eaee}
+.refresh-note{font-size:11px;color:var(--muted);width:100%;margin-top:-5px}
+.search{position:relative;flex:1;min-width:220px}
+.search span{position:absolute;left:18px;top:14px;color:#7d8b95;font-size:20px;pointer-events:none}
+input[type=search]{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;padding:0 82px 0 50px;font-size:17px;outline:none;background:#fff;box-shadow:var(--shadow)}
+input[type=search]:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4b18}
+.clear-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;color:var(--muted);padding:6px 10px;font-size:13px;border-radius:8px}
+.clear-btn:hover{background:#f0f3f5;color:var(--ink)}
+button{border:0;border-radius:12px;padding:13px 18px;font-size:14px;font-weight:650;cursor:pointer;transition:filter .15s,background .15s;user-select:none}
+button:hover{filter:brightness(.97)}
+.clear-btn:focus-visible{outline:3px solid #176b4b55;outline-offset:2px}
+.info{font-size:12px;color:var(--muted);margin:6px 2px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+main{max-width:1280px}
+.layout{display:grid;grid-template-columns:minmax(480px, 1.6fr) minmax(260px, 0.75fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-head strong{font-size:15px}
+.count{font-size:12px;color:var(--muted)}
+.song-list{max-height:540px;overflow:auto;padding:8px}
+.song-row{display:flex;align-items:center;gap:8px;padding:4px;border-radius:13px;transition:background .15s}
+.song-row:hover,.song-row.active{background:var(--green2)}
+.song{display:flex;gap:12px;align-items:center;flex:1;min-width:0;text-align:left;padding:8px;border-radius:10px;background:transparent;color:var(--ink);font-weight:400}
+.song:hover{filter:none}
+.num{width:42px;height:42px;border-radius:11px;background:#f0f3f5;display:grid;place-items:center;font-weight:700;color:var(--green);flex:none}
+.song-row.active .num{background:#d1e9dc}
+.song-meta-wrap{min-width:0;flex:1}
+.song-name{font-weight:650;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-type{font-size:12px;color:var(--muted);display:block}
+.play-item-btn{width:40px;height:40px;padding:0;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px rgba(23,107,75,.22)}
+.play-item-btn:hover{filter:brightness(.93)}
+.play-item-btn svg{width:17px;height:17px;margin-left:2px}
+.empty{padding:42px 24px;text-align:center;color:var(--muted)}
+.empty .big{font-size:34px;margin-bottom:10px}
+
+/* Right side live miniature & operator console */
+.viewer{min-height:460px;display:flex;flex-direction:column}
+.viewer-content{padding:22px;flex:1}
+.viewer h3{font-size:21px;margin:0 0 3px}
+.viewer .meta{font-size:12px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:#fdecea;color:#b42318;border:1px solid #f7c6c2;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#d92d20;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.mini-box{background:#f7f9fa;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.mini-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.mini-stage{position:relative;border-radius:12px;overflow:hidden;background:#090e14;aspect-ratio:16/9;min-height:200px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.mini-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#090e14}
+.mini-overlay{position:relative;z-index:2;padding:18px;text-align:center;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.mini-stage.has-bg .mini-overlay{background:rgba(6,11,16,.48)}
+.mini-text{white-space:pre-line;font-size:clamp(15px,1.5vw,21px);line-height:1.42;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);margin:0}
+
+.mini-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mini-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.slide-btn{background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px}
+.slide-btn:disabled{opacity:.4;cursor:not-allowed}
+.stop-btn{background:#fff;color:#b42318;border:1px solid #f3c1bd;padding:9px 13px;border-radius:10px;font-size:13px}
+.stop-btn:hover{background:#fdecea}
+.sync-toggle{background:#fff;color:var(--green);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.sync-toggle.active{background:var(--green2);border-color:var(--green);font-weight:700}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#9aa8b2}
+.sync-toggle.active .sync-dot{background:var(--green)}
+.lead-control{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:10px}
+.lead-control select{border:0;background:transparent;font-weight:700;color:var(--ink);font-size:12px;outline:none;cursor:pointer}
+.slide-indicator{font-size:12px;font-weight:700;color:var(--muted)}
+.slide-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.thumb-btn{padding:6px 10px;border-radius:8px;font-size:12px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.thumb-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+.preview{width:100%;min-height:260px;border:0;border-radius:12px;background:#f7f9fa}
+.text-preview{white-space:pre-wrap;font-size:16px;line-height:1.75;color:#33434e;max-height:380px;overflow:auto}
+.notice{background:#fff8e6;border:1px solid #f0d58c;color:#664d03;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.placeholder{min-height:340px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}
+.footer{font-size:12px;color:var(--muted);padding:13px 20px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+
+/* Full-bleed PowerPoint-style projection overlay (NO black bars, NO buttons) */
+.ppt-modal{position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;z-index:9999;background:#05080c;color:#fff;display:flex;align-items:center;justify-content:center;user-select:none;cursor:none;overflow:hidden}
+.ppt-modal.hidden{display:none!important}
+.ppt-stage{position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#05080c}
+.ppt-bg{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:#05080c}
+.ppt-overlay{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:5vh 6vw;text-align:center}
+.ppt-stage.has-bg .ppt-overlay{background:rgba(5,9,14,.46)}
+.ppt-text{white-space:pre-line;font-size:clamp(32px,5vw,76px);line-height:1.36;font-weight:700;color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.92);max-width:92vw;margin:0}
+
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .song-list{max-height:300px}
+  header{padding:12px 16px;grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:10px}
+  .brand{grid-column:1;grid-row:1;justify-self:start;order:0}
+  .header-right-actions{grid-column:2;grid-row:1}
+  h1{font-size:22px}
+  .logo{width:54px;height:54px}
+  main{margin:20px auto}
+}
+
+.add-menu-wrap{position:relative;justify-self:end}
+.add-menu-wrap .folder-top-btn{justify-self:end}
+.add-popover{position:absolute;right:0;top:54px;min-width:210px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(17,35,45,.18);padding:6px;z-index:1200;display:flex;flex-direction:column;gap:2px}
+.add-popover-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:600}
+.add-popover-item:hover{background:var(--green2);color:var(--green)}
+.song-menu-wrap{position:relative}
+.song-popover{position:fixed;min-width:190px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(17,35,45,.18);padding:5px;z-index:1300;display:flex;flex-direction:column;gap:2px}
+.song-popover-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 11px;border-radius:9px;background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+.song-popover-item:hover{background:#f2f5f7}
+.song-popover-item.danger{color:#b42318}
+.song-popover-item.danger:hover{background:#fdecea}
+
+
+/* Custom Dialog Modals (Electron does not support window.prompt/window.confirm) */
+.app-dialog-backdrop{position:fixed;inset:0;background:rgba(15,26,34,.52);backdrop-filter:blur(2px);z-index:5000;display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .14s ease}
+.app-dialog-backdrop.hidden{display:none!important}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.app-dialog-box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 54px rgba(15,28,38,.26);width:100%;max-width:420px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.app-dialog-title{margin:0;font-size:18px;font-weight:750;color:var(--ink)}
+.app-dialog-desc{margin:0;font-size:14px;color:#465663;line-height:1.45}
+.app-dialog-input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:11px;padding:0 13px;font-size:15px;outline:none;color:var(--ink);background:#f9fbfc}
+.app-dialog-input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px #176b4b1a}
+.app-dialog-error{font-size:12.5px;color:#b42318;font-weight:600;margin-top:-6px}
+.app-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.app-dialog-cancel{background:#f0f3f5;color:#364652;padding:10px 16px;border-radius:10px;font-size:13.5px}
+.app-dialog-cancel:hover{background:#e4e9ed}
+.app-dialog-confirm{background:var(--green);color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px}
+.app-dialog-confirm.danger{background:#c8281c;color:#fff}
+.app-dialog-confirm.danger:hover{background:#ad1f15}
+
+
+/* ===== Janela única sem rolagem geral ===== */
+html, body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  flex: none;
+  min-height: 92px;
+  padding: 16px 28px;
+}
+h1 { font-size: 25px; }
+.logo { width: 54px; height: 54px; }
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1360px;
+  margin: 8px auto;
+  padding: 0 18px 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.welcome {
+  flex: none;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.welcome h2 { font-size: 17px; margin: 0; }
+.welcome p { font-size: 12px; margin: 0; }
+.toolbar {
+  flex: none;
+  margin: 4px 0 6px;
+  gap: 8px;
+}
+input[type=search] { height: 42px; font-size: 15px; border-radius: 12px; }
+.search span { top: 9px; font-size: 18px; }
+.refresh-btn { height: 42px; padding: 0 14px; }
+.refresh-note { display: none; }
+.info {
+  flex: none;
+  margin: 2px 2px 6px;
+  font-size: 11.5px;
+}
+.layout {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(460px, 1.55fr) minmax(280px, 0.85fr);
+  gap: 14px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.panel-head {
+  flex: none;
+  padding: 10px 16px;
+}
+.song-list, #historyList {
+  flex: 1;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto;
+  padding: 6px;
+}
+.viewer { min-height: 0; }
+.footer { flex: none; padding: 8px 16px; font-size: 11.5px; }
+
+/* ===== Engrenagem e Configurações ===== */
+.header-right-actions {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.settings-popover {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 285px;
+  max-height: min(78vh, 620px);
+  overflow-y: auto;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(10, 20, 30, 0.24);
+  padding: 8px;
+  z-index: 1250;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  padding: 4px 10px 2px;
+}
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.settings-item:hover {
+  background: var(--green2);
+  color: var(--green);
+}
+.night-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+}
+body.night-mode .night-pill {
+  background: #1f6f54;
+  color: #e6fff5;
+}
+.settings-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+.settings-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.settings-version strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ===== Modo Noite moderno e legível ===== */
+body.night-mode {
+  --bg: #0f141b;
+  --panel: #161e28;
+  --ink: #eef4fa;
+  --muted: #9eb0c2;
+  --green: #22a072;
+  --green2: #1b3630;
+  --line: #273444;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+body.night-mode header {
+  background: linear-gradient(135deg, #16352c 0%, #102620 55%, #0c1d18 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
+}
+body.night-mode .screen-bar {
+  background: #1a2430;
+  border-color: #2b3a4b;
+}
+body.night-mode .screen-select,
+body.night-mode input[type=search],
+body.night-mode .add-popover,
+body.night-mode .song-popover,
+body.night-mode .app-dialog-box {
+  background: #1a2430;
+  color: #eef4fa;
+  border-color: #2c3c4e;
+}
+body.night-mode .app-dialog-desc { color: #b6c5d4; }
+body.night-mode .app-dialog-input { background: #121922; color: #eef4fa; border-color: #2e3f52; }
+body.night-mode .app-dialog-cancel { background: #233040; color: #dce6f0; }
+body.night-mode .num {
+  background: #202d3b;
+  color: #4ad29e;
+}
+body.night-mode .song-row.active .num {
+  background: #1e473a;
+  color: #7bf0c2;
+}
+body.night-mode .edit-item-btn {
+  background: #222f3e;
+  color: #cad6e2;
+}
+body.night-mode .edit-item-btn:hover,
+body.night-mode .clear-btn:hover,
+body.night-mode .song-popover-item:hover {
+  background: #2a394b;
+}
+body.night-mode .detect-btn {
+  background: #1b3b32;
+  color: #5ce0ae;
+  border-color: #285749;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><img src="https://cdn.adventist.org/adventist-logo/2/symbol/adventist-symbol-tm-circle--black.svg" alt="Símbolo oficial da Igreja Adventista do Sétimo Dia"></div>
+    <div class="header-left">
+      <h1>Hinário Adventista Taquari</h1>
+    </div>
+  </div>
+
+  <div class="header-right-actions">
+
+
+    <button type="button" class="folder-top-btn" id="settingsBtn" title="Configurações do aplicativo" aria-label="Configurações" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+
+    <div class="settings-popover hidden" id="settingsPopover" role="menu">
+      <div class="settings-section-title">Projeção e monitores</div>
+      <label class="settings-section-title" for="screenSelect">Monitor de destino</label>
+      <select id="screenSelect" class="screen-select">
+        <option value="auto">Automático (monitor secundário)</option>
+      </select>
+      <button type="button" id="detectScreensBtn" class="detect-btn">⟳ Detectar monitores</button>
+      <div class="settings-divider"></div>
+      <div class="settings-section-title">Aparência</div>
+      <button type="button" class="settings-item" id="toggleNightModeBtn" role="menuitem">
+        <span>🌙 Modo Noite</span>
+        <span class="night-pill" id="nightModeStatus">Desativado</span>
+      </button>
+      <button type="button" class="settings-item" id="openDevToolsBtn" role="menuitem">
+        <span>🛠️ Abrir console de diagnóstico</span>
+      </button>
+      <div class="settings-divider"></div>
+      <div class="settings-section-title">Atualizações</div>
+      <button type="button" class="settings-item" id="checkUpdatesBtn" role="menuitem">
+        <span>🔄 Verificar atualizações</span>
+      </button>
+      <div id="updateStatusBox" class="hidden" style="padding: 8px 12px; margin: 4px 6px; border-radius: 8px; background: var(--green2); font-size: 12px; color: var(--ink);">
+        <div id="updateStatusText"></div>
+        <div id="updateProgressWrap" class="hidden" style="margin-top: 6px; background: rgba(0,0,0,0.12); border-radius: 4px; height: 8px; overflow: hidden;">
+          <div id="updateProgressBar" style="width: 0%; height: 100%; background: var(--green); transition: width 0.2s;"></div>
+        </div>
+        <button type="button" id="updateActionBtn" class="detect-btn hidden" style="margin-top: 8px; width: 100%;"></button>
+      </div>
+      <div class="settings-divider"></div>
+      <div class="settings-version">
+        <span>Versão do app</span>
+        <strong id="appVersionBadge">0.1.8</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Encontre e projete seu hino</h2>
+    <p>Digite o número exato ou o nome do hino e aperte <strong>Enter</strong> (ou clique no botão <strong>▶</strong> ao lado do hino). Aperte <strong>ESC</strong> uma vez para parar e fechar.</p>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" type="search" placeholder="Pesquise por número, nome, com ou sem acentos..." autocomplete="off">
+      <button class="clear-btn hidden" id="clearSearch" type="button" title="Limpar pesquisa">Limpar</button>
+    </div>
+    <button type="button" class="refresh-btn" id="refreshListBtn" title="Examinar novamente a pasta dos hinos e refazer a numeração CPB">↻ Atualizar lista</button>
+    <div class="refresh-note">Reexamina a pasta e aplica novamente a identificação pela lista da CPB. A biblioteca fica salva somente neste computador e neste navegador. Ao abrir o app em outro computador, selecione novamente a pasta dos hinos para montar a lista do zero.</div>
+  </div>
+
+  <div class="library-tabs" role="tablist" aria-label="Biblioteca de hinários">
+    <div class="library-tab-group active" data-tab-group="2022">
+      <button type="button" class="library-tab active" data-library="2022" role="tab" aria-selected="true">
+        <span>Hinário Adventista 2022</span>
+        <span class="tab-badge" id="tabCount2022">0</span>
+      </button>
+      <button type="button" class="tab-dots-btn" data-tab-menu="2022" title="Opções da aba Hinário Adventista 2022" aria-label="Opções da aba Hinário Adventista 2022">⋮</button>
+      <div class="tab-popover hidden" id="tabPopover2022" role="menu">
+        <button type="button" class="tab-popover-item" data-tab-action="load-folder" data-target-lib="2022" role="menuitem">Carregar pasta</button>
+        <button type="button" class="tab-popover-item" data-tab-action="load-hymn" data-target-lib="2022" role="menuitem">Carregar hino</button>
+        <button type="button" class="tab-popover-item" data-tab-action="refresh" data-target-lib="2022" role="menuitem">Atualizar aba</button>
+        <button type="button" class="tab-popover-item danger" data-tab-action="clear" data-target-lib="2022" role="menuitem">Limpar aba</button>
+      </div>
+    </div>
+
+    <div class="library-tab-group" data-tab-group="antigo">
+      <button type="button" class="library-tab" data-library="antigo" role="tab" aria-selected="false">
+        <span>Hinário antigo</span>
+        <span class="tab-badge" id="tabCountAntigo">0</span>
+      </button>
+      <button type="button" class="tab-dots-btn" data-tab-menu="antigo" title="Opções da aba Hinário antigo" aria-label="Opções da aba Hinário antigo">⋮</button>
+      <div class="tab-popover hidden" id="tabPopoverAntigo" role="menu">
+        <button type="button" class="tab-popover-item" data-tab-action="load-folder" data-target-lib="antigo" role="menuitem">Carregar pasta</button>
+        <button type="button" class="tab-popover-item" data-tab-action="load-hymn" data-target-lib="antigo" role="menuitem">Carregar hino</button>
+        <button type="button" class="tab-popover-item" data-tab-action="refresh" data-target-lib="antigo" role="menuitem">Atualizar aba</button>
+        <button type="button" class="tab-popover-item danger" data-tab-action="clear" data-target-lib="antigo" role="menuitem">Limpar aba</button>
+      </div>
+    </div>
+
+    <div class="library-tab-group" data-tab-group="todos">
+      <button type="button" class="library-tab solo" data-library="todos" role="tab" aria-selected="false">
+        <span>Todos</span>
+        <span class="tab-badge" id="tabCountTodos">0</span>
+      </button>
+    </div>
+
+  </div>
+  <div class="info">
+    <span id="folderInfo">Nenhuma pasta selecionada. Use os três pontinhos da aba desejada para carregar uma pasta ou hino.</span>
+    <span id="screenStatus"></span>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <strong>Lista de hinos</strong>
+        <span class="count" id="count">0 hinos</span>
+      </div>
+      <div class="song-list" id="list">
+        <div class="empty"><div class="big">♫</div><strong>Sua lista aparecerá aqui</strong><br>Adicione a pasta onde estão seus hinos.</div>
+      </div>
+    </section>
+
+    <section class="panel viewer">
+      <div class="panel-head">
+        <strong>Histórico de Reprodução</strong>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="count" id="kind">0 reproduzidos</span>
+          <button type="button" id="clearHistoryBtn" class="clear-btn" style="position:static;transform:none;padding:4px 8px;font-size:12px" title="Limpar histórico">Limpar</button>
+        </div>
+      </div>
+      <div class="song-list" id="historyList" style="max-height:540px">
+        <div class="empty">
+          <div class="big">🕒</div>
+          <strong>Nenhum hino reproduzido</strong><br>
+          Os hinos abertos aparecerão aqui com opção para reproduzir ao lado.
+        </div>
+      </div>
+      <div id="viewer" class="hidden"></div>
+      <div class="footer">Atalhos: <strong>Enter</strong> abre no Louvor JA · <strong>ESC</strong> limpa busca</div>
+    </section>
+  </div>
+</main>
+
+<!-- Fallback single-screen full-bleed projection overlay (NO black bars, NO buttons) -->
+<div class="ppt-modal hidden" id="pptModal" role="dialog" aria-modal="true" aria-label="Projeção do hino">
+  <div class="ppt-stage" id="pptStage">
+    <img class="ppt-bg hidden" id="pptBgImg" alt="Slide de fundo">
+    <div class="ppt-overlay">
+      <p class="ppt-text" id="pptText"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const supported = /\.(slja|mp3|mp4|wav|ogg|m4a|pdf|txt|md|jpg|jpeg|png|webp)$/i;
+let files = [];
+let selected = null;
+let playbackHistory = [];
+const PLAYBACK_HISTORY_KEY = 'hinario_playback_history_v1';
+let activeLibrary = '2022';
+let pendingLibrary = '2022';
+const LIBRARY_NAMES = { '2022': 'Hinário Adventista 2022', antigo: 'Hinário antigo' };
+let activeUrls = [];
+let mainSlideImgCache = new Map();
+let projSlideImgCache = new Map();
+
+
+// Persistent hymn library (IndexedDB): keeps uploaded files after closing the app.
+const HYMNS_DB_NAME = 'HinarioAdventistaTaquari';
+const HYMNS_DB_VERSION = 3;
+const HYMNS_STORE = 'library';
+const HYMNS_HANDLES_STORE = 'handles';
+
+function openHymnsDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(HYMNS_DB_NAME, HYMNS_DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(HYMNS_STORE)) {
+        db.createObjectStore(HYMNS_STORE, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(HYMNS_HANDLES_STORE)) {
+        db.createObjectStore(HYMNS_HANDLES_STORE, { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function saveLibraryToDB(fileList, label) {
+  const supportedFiles = Array.from(fileList).filter(f => supported.test(f.name));
+  const isElectron = Boolean(window.electronAPI?.isElectron);
+
+  const records = await Promise.all(supportedFiles.map(async (f, i) => {
+    const resolvedPath = f._diskPath || (window.electronAPI?.getPathForFile ? window.electronAPI.getPathForFile(f) : (f.path || ''));
+    const rec = {
+      id: String(i),
+      name: f.name,
+      diskPath: resolvedPath,
+      relativePath: f._relativePath || f.webkitRelativePath || f.name,
+      manualTitle: f._manualTitle || '',
+      manualNumber: f._manualNumber || '',
+      cachedNumber: getNumber(f) || '',
+      category: f._category || '2022',
+      type: f.type || '',
+      lastModified: f.lastModified || Date.now()
+    };
+    if ((!isElectron || !resolvedPath) && typeof f.arrayBuffer === 'function') {
+      rec.bytes = await f.arrayBuffer();
+    }
+    return rec;
+  }));
+
+  try {
+    const lightList = records.map(({ bytes, ...meta }) => meta);
+    localStorage.setItem('hinario_fast_index_v1', JSON.stringify({ label, items: lightList }));
+  } catch {}
+
+  const db = await openHymnsDB();
+  const tx = db.transaction(HYMNS_STORE, 'readwrite');
+  const store = tx.objectStore(HYMNS_STORE);
+  store.clear();
+  for (const record of records) store.put(record);
+  store.put({ id: '__meta__', label, count: supportedFiles.length });
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+  db.close();
+}
+
+async function restoreLibraryFromDB() {
+  try {
+    // 1. Leitura instantânea via índice rápido (localStorage) — abre pronto em milissegundos
+    const fastRaw = localStorage.getItem('hinario_fast_index_v1');
+    if (fastRaw) {
+      const parsed = JSON.parse(fastRaw);
+      if (parsed && Array.isArray(parsed.items)) {
+        const restored = parsed.items.map(r => {
+          const file = {
+            name: r.name,
+            type: r.type || '',
+            lastModified: r.lastModified || Date.now(),
+            _isVirtualRef: true,
+            _diskPath: r.diskPath || '',
+            _relativePath: r.relativePath || r.name,
+            _manualTitle: r.manualTitle || '',
+            _manualNumber: r.manualNumber || '',
+            _category: r.category || '2022'
+          };
+          if (r.cachedNumber !== undefined) file._cachedNumber = r.cachedNumber;
+          return file;
+        });
+        files = restored;
+        for (const f of files) getNumber(f);
+        sortFilesArray();
+        render();
+        $('folderInfo').textContent = restored.length
+          ? `Biblioteca pronta: ${restored.length} hinos carregados instantaneamente`
+          : 'Nenhum hino na biblioteca. Adicione uma pasta ou atualize a aba.';
+        return true;
+      }
+    }
+
+    // 2. Fallback via IndexedDB
+    const db = await openHymnsDB();
+    const tx = db.transaction(HYMNS_STORE, 'readonly');
+    const request = tx.objectStore(HYMNS_STORE).getAll();
+    const rows = await new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    const saved = rows.filter(r => r.id !== '__meta__').sort((a, b) => Number(a.id) - Number(b.id));
+    if (!saved.length) {
+      updateTabCounters();
+      return false;
+    }
+
+    const restored = saved.map(r => {
+      const base = (r.bytes && r.bytes.byteLength)
+        ? new File([r.bytes], r.name, { type: r.type || '', lastModified: r.lastModified || Date.now() })
+        : { name: r.name, type: r.type || '', lastModified: r.lastModified || Date.now(), _isVirtualRef: true };
+      base._diskPath = r.diskPath || '';
+      base._relativePath = r.relativePath || r.name;
+      base._manualTitle = r.manualTitle || '';
+      base._manualNumber = r.manualNumber || '';
+      base._category = r.category || '2022';
+      getNumber(base);
+      return base;
+    });
+
+    files = restored;
+    sortFilesArray();
+    render();
+    $('folderInfo').textContent = `Biblioteca pronta: ${restored.length} hinos carregados`;
+    // Salva índice rápido para próximas aberturas instantâneas
+    try {
+      const lightList = restored.map((f, i) => ({
+        id: String(i),
+        name: f.name,
+        diskPath: f._diskPath || '',
+        relativePath: f._relativePath || f.name,
+        manualTitle: f._manualTitle || '',
+        manualNumber: f._manualNumber || '',
+        cachedNumber: f._cachedNumber || '',
+        category: f._category || '2022',
+        type: f.type || '',
+        lastModified: f.lastModified || Date.now()
+      }));
+      localStorage.setItem('hinario_fast_index_v1', JSON.stringify({ label: 'biblioteca', items: lightList }));
+    } catch {}
+    return true;
+  } catch (err) {
+    console.warn('Não foi possível restaurar a biblioteca salva:', err);
+    return false;
+  }
+}
+
+// A pasta escolhida pode ser guardada (quando o navegador permite) para facilitar
+// as próximas atualizações. O navegador ainda pode pedir autorização novamente.
+async function saveDirectoryHandle(handle) {
+  const db = await openHymnsDB();
+  const tx = db.transaction(HYMNS_HANDLES_STORE, 'readwrite');
+  tx.objectStore(HYMNS_HANDLES_STORE).put({ id: 'hymn-folder', handle });
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+  db.close();
+}
+
+async function getSavedDirectoryHandle() {
+  const db = await openHymnsDB();
+  const tx = db.transaction(HYMNS_HANDLES_STORE, 'readonly');
+  const req = tx.objectStore(HYMNS_HANDLES_STORE).get('hymn-folder');
+  const row = await new Promise((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+  db.close();
+  return row?.handle || null;
+}
+
+async function readSavedManualEdits() {
+  try {
+    const db = await openHymnsDB();
+    const tx = db.transaction(HYMNS_STORE, 'readonly');
+    const req = tx.objectStore(HYMNS_STORE).getAll();
+    const rows = await new Promise((resolve, reject) => {
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    return new Map(rows.filter(r => r.id !== '__meta__').map(r => [r.relativePath || r.name, r]));
+  } catch { return new Map(); }
+}
+
+async function scanDirectoryHandle(dirHandle, prefix = '') {
+  const found = [];
+  for await (const [name, entry] of dirHandle.entries()) {
+    const rel = prefix ? `${prefix}/${name}` : name;
+    if (entry.kind === 'directory') {
+      found.push(...await scanDirectoryHandle(entry, rel));
+    } else if (entry.kind === 'file' && supported.test(name)) {
+      const file = await entry.getFile();
+      file._relativePath = rel;
+      found.push(file);
+    }
+  }
+  return found;
+}
+
+async function applySavedManualEdits(fileList) {
+  const edits = await readSavedManualEdits();
+  for (const file of fileList) {
+    const key = file._relativePath || file.webkitRelativePath || file.name;
+    const old = edits.get(key);
+    if (old) {
+      delete file._cachedNumber; file._manualTitle = old.manualTitle || '';
+      delete file._cachedNumber; file._manualNumber = old.manualNumber || '';
+    }
+  }
+}
+
+// Títulos confirmados do Novo Hinário Adventista (edição lançada em 2022).
+// A tabela pode ser ampliada sem alterar os arquivos originais.
+const OFFICIAL_HYMN_TITLES = {
+  "1": "Santo, Santo, Santo!",
+  "2": "Ó Adorai O Senhor",
+  "3": "O Deus Eterno Reina",
+  "4": "Louvor Ao Trino Deus",
+  "5": "Jubilosos Te Adoramos",
+  "6": "Nós Te Adoramos",
+  "7": "Sejas Louvado",
+  "8": "Ó Deus De Amor",
+  "9": "Santo, Santo, Pai Bondoso",
+  "10": "O Senhor Está Aqui",
+  "11": "Maior Que Tudo",
+  "12": "Vinde, Povo Do Senhor",
+  "13": "Louvamos-te, Ó Deus",
+  "14": "Louvemos O Rei",
+  "15": "Tu És Fiel, Senhor",
+  "16": "Sublime Amor",
+  "17": "Deus É Nosso Pai Amado",
+  "18": "Deus É Nosso Pai Celeste",
+  "19": "A Deus Demos Glória",
+  "20": "Grande É O Senhor",
+  "21": "Eu Te Amo, Ó Deus",
+  "22": "A Ti Toda Glória",
+  "23": "Louvai A Cristo",
+  "24": "Rei Dos Reis",
+  "25": "Jesus, Sempre Te Amo",
+  "26": "Saudai O Nome De Jesus",
+  "27": "Com Glória Coroai",
+  "28": "Lindo És, Meu Mestre",
+  "29": "O Amor De Jesus",
+  "30": "Sempre Vencendo",
+  "31": "Jesus, Tu És A Minha Vida",
+  "32": "Brilha Jesus",
+  "33": "A Esperança É Jesus",
+  "34": "Precioso Nome",
+  "35": "Ele É Exaltado",
+  "36": "Por Seu Imenso Amor",
+  "37": "Cristo",
+  "38": "A Ti Rendemos Glórias",
+  "39": "Glórias Ao Rei De Amor",
+  "40": "Concede-nos O Espírito",
+  "41": "Chuvas De Bênçãos",
+  "42": "Vive Em Mim",
+  "43": "Vem, Santo Espírito, Agora",
+  "44": "O Santo Espírito",
+  "45": "Suave Espírito",
+  "46": "Dia de Chuva",
+  "47": "Cheios Do Espírito",
+  "48": "O Poder Do Espírito",
+  "49": "Que Firme Alicerce!",
+  "50": "Alicerce Seguro",
+  "51": "Dá-me A Bíblia",
+  "52": "Novas De Amor E Vida",
+  "53": "Que Diz A Bíblia?",
+  "54": "Unidos Pela Palavra",
+  "55": "Tua Palavra",
+  "56": "Nossa Inspiração",
+  "57": "A Palavra Do Senhor",
+  "58": "O Pão Da Vida",
+  "59": "Por Belezas Naturais",
+  "60": "Ao Deus De Abraão Louvai",
+  "61": "Vós, Criaturas Do Senhor",
+  "62": "Quão Grande És Tu",
+  "63": "O Mundo É De Meu Deus",
+  "64": "Vaso Novo",
+  "65": "Das Mãos Do Criador",
+  "66": "Não Há Outro Igual A Você",
+  "67": "Restaura Em Mim",
+  "68": "Restaura",
+  "69": "Obrigado, Bom Pai",
+  "70": "A Real Bandeira",
+  "71": "Vitória Em Cristo",
+  "72": "Firme Nas Promessas",
+  "73": "Castelo Forte",
+  "74": "Grande Comandante",
+  "75": "Fé É A Vitória",
+  "76": "Vencedor Cada Dia",
+  "77": "Ó Cristãos, Avante!",
+  "78": "Um Vencedor",
+  "79": "Noite De Paz",
+  "80": "Soou Em Meio À Noite Azul",
+  "81": "Surgem Anjos Proclamando",
+  "82": "Num Berço De Palha",
+  "83": "Canção Da Manjedoura",
+  "84": "Ó Vinde, Adoremos",
+  "85": "Estrela De Luz",
+  "86": "Nasce Jesus",
+  "87": "Belém, Bendita És",
+  "88": "Cristo Nasceu",
+  "89": "Natal, Feliz Natal!",
+  "90": "Glória Ao Rei Que Vos Nasceu",
+  "91": "Ó Noite Santa",
+  "92": "Onde Estavam?",
+  "93": "Nasceu O Salvador",
+  "94": "Vestido Em Linho",
+  "95": "Amor, Que Por Amor Desceste",
+  "96": "Foi Amor",
+  "97": "Por Que Me Amou Assim?",
+  "98": "Conta-me A História De Cristo",
+  "99": "Conta-me A Velha História",
+  "100": "A Doce História",
+  "101": "Seu Maravilhoso Olhar",
+  "102": "Ó Vem, Emanuel!",
+  "103": "Rude Cruz",
+  "104": "Na Senda Do Calvário",
+  "105": "Oh, Fronte Ensanguentada!",
+  "106": "Cristo No Horto",
+  "107": "Na Cruz Morri Por Ti",
+  "108": "Foi Por Você Também",
+  "109": "Houve Alguém",
+  "110": "Monte Do Calvário",
+  "111": "Ao Ver A Cruz",
+  "112": "Cordeiro De Deus",
+  "113": "’Stavas Lá?",
+  "114": "Cristo Já Ressuscitou",
+  "115": "Preciosa Graça",
+  "116": "Maravilhosa Graça",
+  "117": "Infinita Graça",
+  "118": "Imenso Amor",
+  "119": "Graça De Deus",
+  "120": "Graça",
+  "121": "Por Um Pecador Qual Eu",
+  "122": "Só Um Passo",
+  "123": "Seu Sangue Tem Poder",
+  "124": "Deixa A Luz Do Céu Entrar",
+  "125": "A Terna Voz Do Salvador",
+  "126": "Foge Para O Monte",
+  "127": "Vida Em Olhar",
+  "128": "Se Tu Buscares A Jesus",
+  "129": "Deixa Entrar O Rei Da Glória",
+  "130": "Jesus Está Esperando",
+  "131": "Manso E Suave",
+  "132": "Pra Quem Nada Tem",
+  "133": "Ó Vem, Aflito Coração",
+  "134": "Junto À Cruz",
+  "135": "Vinde Às Águas",
+  "136": "Quero Estar Ao Pé Da Cruz",
+  "137": "Pai, Eu Me Achego A Ti",
+  "138": "Tal Qual Estou",
+  "139": "Sou De Jesus Agora",
+  "140": "Ao Pé Da Cruz De Cristo",
+  "141": "Cristo Tocou-me",
+  "142": "Perdão, Poder E Paz",
+  "143": "Ao Olhar Pra Cruz",
+  "144": "Foi Na Cruz",
+  "145": "É Jesus O Salvador",
+  "146": "Eu Não Sou Mais Eu",
+  "147": "Jesus Me Transformou",
+  "148": "Jesus Achou-me",
+  "149": "Pedras",
+  "150": "Ó Jesus, Habita Em Mim",
+  "151": "Amor Glorioso",
+  "152": "A Voz De Jesus",
+  "153": "O Que Penso De Meu Mestre",
+  "154": "Alvo Mais Que A Neve",
+  "155": "Meu Cálice Transborda",
+  "156": "Remido",
+  "157": "Jesus Me Remiu",
+  "158": "Creio Em Milagres",
+  "159": "Um Novo Nome Lá Na Glória",
+  "160": "Crescendo Em Graça",
+  "161": "Salva-me Também",
+  "162": "Sou De Jesus",
+  "163": "Para O Céu Por Jesus Irei",
+  "164": "Meu Nome Em Suas Mãos",
+  "165": "Hoje Sou Feliz",
+  "166": "Caminhando",
+  "167": "Tão Triste Eu Andava",
+  "168": "Eu Achei",
+  "169": "Salvo Em Jesus",
+  "170": "Oh, Que Belo Hino Deus Me Deu",
+  "171": "Com Cristo No Meu Coração",
+  "172": "Ando Sempre Alegre",
+  "173": "Que Prazer É Ser De Cristo",
+  "174": "Que Consolo E Paz!",
+  "175": "De Ti Careço, Ó Deus",
+  "176": "Nunca Desanimes",
+  "177": "Conduze-me, Meu Mestre",
+  "178": "Deus Cuidará De Ti",
+  "179": "Eu Sei Em Quem Eu Creio",
+  "180": "Nunca Te Deixarei",
+  "181": "Cuidará De Mim Também",
+  "182": "Eu Pertenço Ao Meu Rei",
+  "183": "Oh, Não Temas, Sou Contigo",
+  "184": "Quero Ter Jesus Comigo",
+  "185": "Cada Momento",
+  "186": "Ó Mestre, O Mar Se Revolta",
+  "187": "Refúgio Em Temporal",
+  "188": "Minha Esperança",
+  "189": "Deus Sabe, Deus Ouve, Deus Vê",
+  "190": "Pertenço A Cristo",
+  "191": "Olha Com Fé Para Cima",
+  "192": "Brilho Celeste",
+  "193": "Sob Suas Asas",
+  "194": "Tem Fé Em Deus",
+  "195": "Minha Fé Bem Segura Está",
+  "196": "Ao Jesus Me Tomar A Mão",
+  "197": "Sou Feliz Com Jesus",
+  "198": "Deus Vos Guarde",
+  "199": "Ao Passares Pelas Águas",
+  "200": "Nunca Me Deixar",
+  "201": "Dia A Dia",
+  "202": "Não Ando Só",
+  "203": "Abrigo Na Rocha",
+  "204": "Meu Divino Protetor",
+  "205": "Ergo Os Meus Olhos",
+  "206": "Fixa Teus Olhos No Mestre",
+  "207": "Confiei No Meu Senhor",
+  "208": "Confia Em Deus",
+  "209": "Todas As Coisas Contribuem",
+  "210": "Sempre Confiante",
+  "211": "Jesus Meu Guia É",
+  "212": "Bendita Segurança",
+  "213": "Não Me Esqueci De Ti",
+  "214": "Não Há O Que Temer",
+  "215": "A Única Saída",
+  "216": "Pode Cair o Mundo",
+  "217": "Fé Dos Nossos Pais",
+  "218": "Ouve-nos, Pastor Divino",
+  "219": "Da Igreja O Fundamento",
+  "220": "Fortalece Tua Igreja",
+  "221": "Somos Igreja",
+  "222": "Somos Um Pequeno Povo",
+  "223": "Há Um Dever",
+  "224": "Mensagem Ao Mundo",
+  "225": "Dai-nos Luz",
+  "226": "Cristo Nos Conclama",
+  "227": "Se Cristo For Comigo",
+  "228": "Onde Quer Que Seja",
+  "229": "Trabalho Cristão",
+  "230": "Ao Mundo Vou Contar",
+  "231": "Trabalhar E Orar",
+  "232": "Jesus Precisa De Ti",
+  "233": "Brilha Por Cristo Em Teu Viver",
+  "234": "Hoje Ajuda A Alguém",
+  "235": "Somos Teus, Senhor",
+  "236": "Transbordando Em Amor",
+  "237": "A Colheita",
+  "238": "Oração Pela Missão",
+  "239": "Geração Esperança",
+  "240": "Brilhar Por Ti",
+  "241": "A Todo Semelhante Meu",
+  "242": "Benditos Laços",
+  "243": "Jesus, Pastor Amado",
+  "244": "Ó Vem À Igreja Comigo",
+  "245": "Lado A Lado",
+  "246": "Em Família",
+  "247": "Unidos Em Cristo",
+  "248": "Encontros",
+  "249": "Oh, Que Belos Hinos!",
+  "250": "A Jesus Seguir Eu Quero",
+  "251": "Meu Jesus Está Chamando",
+  "252": "Volto Ao Lar",
+  "253": "Importa Renascer",
+  "254": "Agora Posso Ver",
+  "255": "As Águas Batismais",
+  "256": "A Ceia Do Senhor",
+  "257": "Senhor, Tu Nos Convidas",
+  "258": "A Última Ceia",
+  "259": "Em Memória De Ti",
+  "260": "Em Memória De Mim",
+  "261": "Quem Se Dispõe A Ir?",
+  "262": "Irei Aonde Jesus Mandar",
+  "263": "Mãos",
+  "264": "Envio A Ti",
+  "265": "Faz-me Um Servo",
+  "266": "No Serviço Do Meu Rei",
+  "267": "As Searas Maduras",
+  "268": "Compensa Servir A Jesus",
+  "269": "Sal Da Terra",
+  "270": "Vaso De Bênção",
+  "271": "Vaso De Honra",
+  "272": "Através De Nós",
+  "273": "A Escola Sabatina",
+  "274": "O Encontro",
+  "275": "Hino Dos Aventureiros",
+  "276": "Hino Dos Desbravadores",
+  "277": "Bem-aventurança",
+  "278": "A Voz De Deus",
+  "279": "A Verdade Brilhará",
+  "280": "O Espírito De Profecia",
+  "281": "Filhos Da Promessa",
+  "282": "Em Sua Presença",
+  "283": "Crer E Observar",
+  "284": "Obedecer É Melhor",
+  "285": "Eu Amo A Tua Lei",
+  "286": "Tua Lei",
+  "287": "A Lei De Deus",
+  "288": "Fiel A Toda Prova",
+  "289": "A Tua Lei",
+  "290": "Do Santo Sábado És Senhor",
+  "291": "Sábado Do Meu Senhor",
+  "292": "Sábado",
+  "293": "O Sábado Chegou",
+  "294": "Lembre-se Do Sábado",
+  "295": "Sábado Bendito",
+  "296": "Bem-vindo O Sábado",
+  "297": "Dia De Esperança",
+  "298": "Deus Fez O Sábado Para Mim",
+  "299": "Dia Santo",
+  "300": "Tempo De Ser Santo",
+  "301": "Toma, Ó Deus, Meu Coração",
+  "302": "Tudo Entregarei",
+  "303": "Minha Entrega",
+  "304": "Que Te Darei, Meu Mestre?",
+  "305": "Sobre O Altar",
+  "306": "Eis-nos Prontos",
+  "307": "Conta As Bênçãos",
+  "308": "Faze Como Daniel",
+  "309": "Em Tuas Mãos",
+  "310": "Entrega",
+  "311": "Inteiramente Fiel",
+  "312": "Nas Tuas Mãos",
+  "313": "Tudo Para Deus",
+  "314": "Se Ele Não For O Primeiro",
+  "315": "A Cristo Eu Amo",
+  "316": "Achei Um Grande Amigo",
+  "317": "Amigo Tão Precioso",
+  "318": "Cantarei De Meu Jesus",
+  "319": "Cristo É Tudo Para Mim",
+  "320": "Eu Te Amo, Meu Mestre",
+  "321": "Jesus É Melhor",
+  "322": "Jesus Me Guia",
+  "323": "Há Um Amigo",
+  "324": "Jesus, Teu Nome Satisfaz",
+  "325": "Junto Ao Bondoso Deus",
+  "326": "Manancial De Toda Bênção",
+  "327": "Não Há Amigo Igual A Cristo",
+  "328": "Meu Deus E Eu",
+  "329": "Não Há Nome Mais Amável",
+  "330": "O Melhor Amigo",
+  "331": "Nome Precioso",
+  "332": "Tudo És Pra Mim",
+  "333": "Oh, Que Amigo Em Cristo Temos!",
+  "334": "Oh, Eu Amo A Cristo!",
+  "335": "Precioso É Jesus Para Mim",
+  "336": "Salmo Dos Salmos",
+  "337": "Amor Nos Faz Contentes",
+  "338": "Deus Não Se Cansa De Amar",
+  "339": "Eu Sou Um Pobre Peregrino",
+  "340": "Sou Forasteiro Aqui",
+  "341": "Mágoas",
+  "342": "Eu Não Te Deixarei",
+  "343": "Meu Refúgio Está No Monte",
+  "344": "Confiarei",
+  "345": "Novo Dia Chegará",
+  "346": "Como Agradecer",
+  "347": "Obrigado",
+  "348": "Graças",
+  "349": "Gratidão",
+  "350": "Senhor Jesus, Muito Obrigado",
+  "351": "Jesus, Muito Obrigado",
+  "352": "Luz Bendita, Luz Gloriosa",
+  "353": "É Prazer Servir A Cristo",
+  "354": "Paz",
+  "355": "Sempre Alegre",
+  "356": "Tenho Um Hino Em Meu Coração",
+  "357": "Bendita Hora De Oração",
+  "358": "Só, Com Teu Deus",
+  "359": "Lugar De Paz",
+  "360": "Deus Ouve, Deus Responde",
+  "361": "Deus Nos Ouvirá",
+  "362": "O Melhor Lugar Do Mundo",
+  "363": "O Jardim De Oração",
+  "364": "Que Tempo Já Faz?",
+  "365": "Santa Hora De Oração",
+  "366": "No Jardim",
+  "367": "Falar Com Deus",
+  "368": "Ao Teu Lado Quero Andar",
+  "369": "Seguindo A Jesus",
+  "370": "Bem Junto A Cristo",
+  "371": "Cada Vez Mais Puro",
+  "372": "Abre, Senhor, Os Olhos Meus",
+  "373": "Deixa-me Contigo Andar",
+  "374": "Contigo, Ó Deus, Almejo Andar",
+  "375": "Canção Da Vida",
+  "376": "Cristo, Dá-nos Tua Paz",
+  "377": "Mais De Cristo",
+  "378": "Mais Perto Quero Estar",
+  "379": "Fala À Minh’alma",
+  "380": "Sonda-me, Ó Deus",
+  "381": "Teu Divinal Amor",
+  "382": "Minha Oração",
+  "383": "Em Mim Vem Habitar",
+  "384": "O Teu Querer",
+  "385": "Música Celeste",
+  "386": "Abre Meus Olhos",
+  "387": "Jesus, Não Eu",
+  "388": "Sê Minha Vida",
+  "389": "Minha Cruz",
+  "390": "Pegadas",
+  "391": "Queremos Dar Louvor",
+  "392": "Ser Igual A Cristo",
+  "393": "Vem Comigo Habitar",
+  "394": "De Hoje Em Diante",
+  "395": "Vem Brilhar",
+  "396": "Vem Brilhar Em Mim",
+  "397": "Eu Só Quero Estar Onde Estás",
+  "398": "Pai, Vive Em Mim",
+  "399": "O Céu É Jesus",
+  "400": "Mais Semelhante A Jesus",
+  "401": "Quero Ter Jesus",
+  "402": "Perto De Jesus",
+  "403": "Renova-me",
+  "404": "Sempre De Jesus",
+  "405": "Vem, Ó Senhor",
+  "406": "Pés Na Terra, Olhos No Céu",
+  "407": "O Poder Do Amor",
+  "408": "Abençoa Este Lar",
+  "409": "Amor No Lar",
+  "410": "Vem Entre Nós Morar",
+  "411": "Bem De Manhã",
+  "412": "Bem Cedinho Sempre Busco",
+  "413": "Vigiar E Orar",
+  "414": "Desponta O Sol",
+  "415": "Luzes Da Aurora",
+  "416": "Surge A Alvorada",
+  "417": "Perto Do Lar",
+  "418": "Finda O Dia",
+  "419": "Prece Vespertina",
+  "420": "Hora Feliz Do Pôr Do Sol",
+  "421": "Oração Para Uma Criança",
+  "422": "Presente De Valor",
+  "423": "Não Os Impeçais",
+  "424": "Canção Para Meu Bebê",
+  "425": "Ouço O Clamor Do Bom Pastor",
+  "426": "Cristo Ama As Criancinhas",
+  "427": "Venham, Crianças",
+  "428": "Joias Preciosas",
+  "429": "Quando O Livro Aberto For",
+  "430": "O Juízo",
+  "431": "Vem O Grande Dia",
+  "432": "Sangue Precioso De Cristo",
+  "433": "Sumo Sacerdote",
+  "434": "Santuário",
+  "435": "Acima Do Céu",
+  "436": "E Me Fareis Um Santuário",
+  "437": "Chegou A Hora",
+  "438": "Quando For Chamado",
+  "439": "Quando Deus Fizer Chamada",
+  "440": "Breve Jesus Voltará",
+  "441": "Vencendo Vem Jesus",
+  "442": "Jesus Voltará",
+  "443": "Cristo Virá Outra Vez",
+  "444": "Oh, Que Esperança!",
+  "445": "O Rei Já Perto Está",
+  "446": "Cristo Vem",
+  "447": "Vigiai, Cristãos",
+  "448": "Nós O Veremos",
+  "449": "Quando O Rei Vier",
+  "450": "Guarda, Vê Se Muito Falta",
+  "451": "Grande Alegria",
+  "452": "Cristo Não Tarda A Voltar",
+  "453": "Anunciai Pelas Montanhas",
+  "454": "A Manhã Gloriosa",
+  "455": "Verei Jesus",
+  "456": "Bela Manhã",
+  "457": "Jesus Vem Logo",
+  "458": "Não Tardará",
+  "459": "Cada Dia Mais Perto",
+  "460": "Decidi Olhar Pra O Amanhã",
+  "461": "Jesus Precisa Voltar",
+  "462": "Será De Manhã?",
+  "463": "Espero A Manhã Gloriosa",
+  "464": "Não Desistir",
+  "465": "O Dia Não Sei",
+  "466": "Um Pouco Mais",
+  "467": "Até Quando?",
+  "468": "Quase No Lar",
+  "469": "Enquanto Ele Não Vem",
+  "470": "Rocha Eterna",
+  "471": "Porque Ele Vive",
+  "472": "Ó Alegrai-vos, Filhos De Sião",
+  "473": "Morte E Ressurreição",
+  "474": "Eu Espero",
+  "475": "Se Não Houver Amanhã",
+  "476": "Hei De Ver",
+  "477": "Face A Face",
+  "478": "Sim, Glória Haverá No Final",
+  "479": "Herdeiro Do Reino",
+  "480": "O Eterno Lar",
+  "481": "No Celeste Lar Glorioso",
+  "482": "Junto Ao Rio Jordão",
+  "483": "Vamos Ver Jesus Ali",
+  "484": "Além Do Céu Azul",
+  "485": "Estrelas Terei",
+  "486": "Até Então",
+  "487": "Primeiro Quero Ver Meu Salvador",
+  "488": "Eu Vou Para O Céu",
+  "489": "Cristo Foi Preparar Um Lugar",
+  "490": "Tão Grato Me É Lembrar",
+  "491": "Há Um Rio Cristalino",
+  "492": "Lar Feliz",
+  "493": "Almejo O Lar",
+  "494": "Doce Lar",
+  "495": "Glória Perene",
+  "496": "Além Do Rio",
+  "497": "Inda É Longe Canaã?",
+  "498": "Lindo País",
+  "499": "Mansão Sobre O Monte",
+  "500": "Oh, Nunca Separar!",
+  "501": "Para Além Das Montanhas",
+  "502": "Saudade",
+  "503": "Vale Do Éden Formoso",
+  "504": "Mais Perto Desse Lar",
+  "505": "Muito Além Do Sol",
+  "506": "Eu Não Preciso Mais Sonhar",
+  "507": "Jamais Se Diz Adeus Ali",
+  "508": "Cristo Fez Tudo Muito Bom",
+  "509": "Criação",
+  "510": "Aquarela Do Senhor",
+  "511": "Eu Sou Uma Obra de Arte",
+  "512": "Cada Dia",
+  "513": "Ver Jesus Em Você",
+  "514": "Fruto Da Criação",
+  "515": "Sabe Quantas Estrelinhas?",
+  "516": "Grande Artista",
+  "517": "Meu Deus É Tão Grande",
+  "518": "O Dia Em Que Deus Criou O Mundo",
+  "519": "Amigo Do Coração",
+  "520": "Cristo É O Número 1",
+  "521": "Espírito Santo",
+  "522": "Eu Quero Esse Poder",
+  "523": "Sim, Cristo Me Ama",
+  "524": "Jesus Me Quer Bem",
+  "525": "Deus Sempre Me Ama",
+  "526": "Quem Orou Três Vezes?",
+  "527": "Onde Quer Que Eu Vá",
+  "528": "Quando Estou Com Medo",
+  "529": "Se Deus É Por Nós",
+  "530": "Lâmpada Para Os Meus Pés",
+  "531": "Bíblia",
+  "532": "Louvem A Jesus",
+  "533": "Louvai-o",
+  "534": "Eu Digo Não",
+  "535": "Santa Lei De Deus",
+  "536": "São Dez Os Mandamentos",
+  "537": "Sábado, O Dia Mais Feliz",
+  "538": "Dia Especial",
+  "539": "Deus Mandou O Sol Brilhar",
+  "540": "Quero Bem Alegre Obedecer",
+  "541": "Cria Em Mim, Ó Deus",
+  "542": "Em, Ó Jesus",
+  "543": "É Bom Ter Jesus No Coração",
+  "544": "Entrega Teu Caminho Ao Senhor",
+  "545": "Sou Feliz",
+  "546": "Quero Servir A Jesus",
+  "547": "Eu Sei Por Que Nasci",
+  "548": "O Milagre Da Vida",
+  "549": "Eu Sou Importante",
+  "550": "Deus Tem Um Plano Pra Mim",
+  "551": "Minha Pequenina Luz",
+  "552": "Meus Talentos Vou Usar",
+  "553": "Minha Vida É Uma Viagem",
+  "554": "Sou Aventureiro",
+  "555": "Um Lugar Feliz É O Céu",
+  "556": "Lá No Céu",
+  "557": "No Céu",
+  "558": "O Senhor Está Em Seu Templo",
+  "559": "Sinto A Presença Do Senhor",
+  "560": "A Glória Da Tua Presença",
+  "561": "Santo Somente É O Senhor",
+  "562": "Santo És, Senhor",
+  "563": "Sua Glória",
+  "564": "Vamos Adorar",
+  "565": "Adoração",
+  "566": "Oh, Adorai",
+  "567": "Introito",
+  "568": "Invocação",
+  "569": "Nosso Maravilhoso Deus",
+  "570": "Maravilhoso Deus",
+  "571": "Tu És Digno",
+  "572": "Ofertório",
+  "573": "Venho Te Adorar",
+  "574": "Teu É Nosso Coração",
+  "575": "Entrego A Ti",
+  "576": "Humildade E Gratidão",
+  "577": "Quero Me Entregar",
+  "578": "Humilde Oração",
+  "579": "Ao Orarmos, Senhor",
+  "580": "Oração De Súplica",
+  "581": "Ouve-nos, Senhor",
+  "582": "Pai, Venho A Ti",
+  "583": "Entregamos Em Tuas Mãos",
+  "584": "Prece De Gratidão",
+  "585": "Vem, Espírito Santo",
+  "586": "Venham Todos",
+  "587A": "Chegou A Hora De Adorar Ao Senhor",
+  "587B": "Chegou A Hora De Adorar Ao Senhor",
+  "588": "Deixai Vir A Mim Os Pequeninos",
+  "589": "Fala, Senhor",
+  "590": "Queremos Te Pedir, Senhor",
+  "591": "Estejas Conosco",
+  "592": "Graça, Amor E Comunhão",
+  "593": "Amigo, Não Saia Sem Cristo",
+  "594": "Bênção Final",
+  "595": "A Bênção",
+  "596": "Vem, Senhor",
+  "597": "Santo Lugar",
+  "598": "Que Deus Te Abençoe!",
+  "599": "Que O Senhor Nos Abençoe!",
+  "600": "Em Paz Eu Vou"
+};
+
+// Variações comuns de escrita/grafia em pastas e pacotes para garantir reconhecimento CPB
+const OFFICIAL_TITLE_ALIASES = {
+  "cancao da vida": "375",
+  "a cancao da vida": "375",
+  "hino 375 cancao da vida": "375",
+  "375 cancao da vida": "375",
+  "quao grande es tu": "62",
+  "tu es fiel": "15",
+  "noite de paz": "79",
+  "castelo forte": "73",
+  "maravilhosa graca": "116",
+  "preciosa graca": "115",
+  "rude cruz": "103",
+  "sozinho estava": "113",
+  "stavas la": "113",
+  "porque ele vive": "471",
+  "muito alem do sol": "505",
+  "alvorada": "416",
+  "sobre o altar": "305",
+  "toma o deus meu coracao": "301",
+  "tudo entregarei": "302",
+  "ao pe da cruz de cristo": "140",
+  "sou feliz com jesus": "197",
+  "deus cuidara de ti": "178",
+  "eu sei em quem eu creio": "179",
+  "firme nas promessas": "72",
+  "vitoria em cristo": "71",
+  "chuvas de bencaos": "41",
+  "deixa a luz do ceu entrar": "124",
+  "ao despertar": "411",
+  "bem de manha": "411",
+  "finda o dia": "418",
+  "o sabado chegou": "293",
+  "sabado bendito": "295",
+  "bem vindo o sabado": "296",
+  "vamos adorar": "564",
+  "em paz eu vou": "600",
+  "a bencao": "595",
+  "bencao final": "594"
+};
+
+
+// Títulos do Hinário Adventista Antigo (usado exclusivamente para detecção automática na aba "Hinário antigo")
+const OLD_HYMNAL_TITLES = {
+  "1": "Ó Deus de Amor",
+  "2": "Ó, Adorai o Senhor",
+  "3": "O Deus Eterno Reina",
+  "4": "Louvor ao Trino Deus",
+  "5": "Supremo Criador",
+  "6": "Por Belezas Naturais",
+  "7": "Sejas Louvado",
+  "8": "A Ti Rendemos Glórias",
+  "9": "Prece ao Trino Deus",
+  "10": "Louvemos o Rei",
+  "11": "Ao Deus de Abraão Louvai",
+  "12": "Vinde, Povo do Senhor",
+  "13": "Louvamos-Te, ó Deus",
+  "14": "Jubilosos Te Adoramos",
+  "15": "Vós, Criaturas do Senhor",
+  "16": "A Deus Demos Glória",
+  "17": "Nós Te Adoramos",
+  "18": "Santo! Santo! Santo!",
+  "19": "Ao Coro dos Arcanjos",
+  "20": "A Ti, Toda Glória",
+  "21": "Vigiar e Orar",
+  "22": "Bem de Manhã",
+  "23": "De Manhã Bem Cedo Busco",
+  "24": "Desponta o Sol",
+  "25": "Bendito Seja Deus",
+  "26": "Luzes da Aurora",
+  "27": "Perto do Lar",
+  "28": "Morre o Dia",
+  "29": "Já o Dia Longe Vai",
+  "30": "Hora Feliz do Pôr-do-Sol",
+  "31": "Sublime Amor",
+  "32": "Deus é nosso Pai Amado",
+  "33": "Castelo Forte",
+  "34": "Quão Grande És Tu",
+  "35": "Tu És Fiel, Senhor",
+  "36": "O Mundo é de Meus Deus",
+  "37": "Tudo Que Há em Terra e Mar",
+  "38": "Encanto Sem Igual",
+  "39": "O Céu Azul",
+  "40": "Filhos do Pai Celeste",
+  "41": "Glória ao Rei Que Vos Nasceu",
+  "42": "Noite de Paz",
+  "43": "Soou em Meio à Noite Azul",
+  "44": "Natal! Feliz Natal!",
+  "45": "Nasce Jesus",
+  "46": "Estrela de Luz",
+  "47": "Belém, Bendita És",
+  "48": "Ó, Vinde, Adoremos",
+  "49": "Surgem Anjos Proclamando",
+  "50": "Num Berço de Palha",
+  "51": "Clara Noite",
+  "52": "Vestido, em Linho",
+  "53": "Conta-me a História de Cristo",
+  "54": "A Doce História",
+  "55": "Cantarei a Linda História",
+  "56": "As Mãos do Senhor",
+  "57": "Eu Quisera Andar com Cristo",
+  "58": "Conta-me a Velha História",
+  "59": "‘Stavas Lá?",
+  "60": "Foi por Você Também",
+  "61": "Ao Ver a Cruz",
+  "62": "Monte do Calvário",
+  "63": "Houve Alguém",
+  "64": "Cristo no Horto",
+  "65": "Oh! Fronte Ensangüentada!",
+  "66": "Na Senda do Calvário",
+  "67": "Desceu Lá do Céu",
+  "68": "Quando no Calvário",
+  "69": "Cristo Já Ressuscitou",
+  "70": "Porque Ele Vive",
+  "71": "Saudai o Nome de Jesus (1)",
+  "72": "Saudai o Nome de Jesus (2)",
+  "73": "Rei dos Reis",
+  "74": "Sempre Vencendo",
+  "75": "Jesus Conquista",
+  "76": "Louvai a Cristo",
+  "77": "É Jesus o Salvador",
+  "78": "Coroai-O Rei dos Reis",
+  "79": "Glória ao Salvador",
+  "80": "Há Tais Cantos Lá no Céu",
+  "81": "Louvores ao Meu Rei",
+  "82": "Aleluia, Glória a Cristo!",
+  "83": "Glórias ao Rei de Amor",
+  "84": "O Cântico dos Salvos",
+  "85": "Lindo És, Meu Mestre",
+  "86": "Ó, Alegrai-vos, Filhos de Sião",
+  "87": "O Meu Pastor é o Bom Jesus",
+  "88": "Achei um Grande Amigo",
+  "89": "Meu Redentor, Meu Amigo e Irmão",
+  "90": "A Voz de Jesus",
+  "91": "Jesus é Melhor",
+  "92": "Eu Te Amo, Meu Mestre",
+  "93": "Precioso é Jesus Para Mim",
+  "94": "Sou de Jesus Agora",
+  "95": "Cristo é Tudo Para Mim",
+  "96": "A Cristo Eu Amo",
+  "97": "Meu Divino Protetor",
+  "98": "Por Que me Amou Assim?",
+  "99": "Noventa e Nove Ovelhas",
+  "100": "Há um Amigo",
+  "101": "Não Há Nome Mais Amável",
+  "102": "Que Grande Amigo!",
+  "103": "Nome Precioso",
+  "104": "Jesus, Teu Nome Satisfaz",
+  "105": "A Terna Voz do Salvador",
+  "106": "Amigo Mui Precioso",
+  "107": "Alegrias Vem Trazendo",
+  "108": "Tudo Ele Fez por Mim",
+  "109": "Jesus me Transformou",
+  "110": "Perfeita Paz",
+  "111": "Não Há Amigo Igual a Cristo",
+  "112": "Ele Vive",
+  "113": "Amor Glorioso",
+  "114": "Meu Jesus é Cativante",
+  "115": "Foi Amor",
+  "116": "De um Nome Eu Sei",
+  "117": "Se Tu Buscares a Jesus",
+  "118": "Jesus, o Bom Amigo",
+  "119": "O Melhor Amigo",
+  "120": "Amor Que por Amor Desceste",
+  "121": "Divino Pastor",
+  "122": "O Que Penso de Meu Mestre",
+  "123": "O Amor de Jesus",
+  "124": "Meu Nome em Suas Mãos",
+  "125": "Por Jesus Desprezo o Mundo",
+  "126": "Vigiai, Cristãos",
+  "127": "Quando Deus Fizer Chamada",
+  "128": "O Rei Vem Vindo",
+  "129": "Nenhum Vale Escuro",
+  "130": "O Rei Vindouro",
+  "131": "Triunfante Vem Jesus",
+  "132": "Quando o Rei Vier",
+  "133": "Cristo Volta Brevemente",
+  "134": "Breve Jesus Voltará",
+  "135": "Guarda, vê se Muito Falta",
+  "136": "Cristo Não Tarda a Voltar",
+  "137": "Anunciai Pelas Montanhas",
+  "138": "A Manhã de Luz",
+  "139": "Jesus à Terra Voltará",
+  "140": "Ó Vem, Emanuel!",
+  "141": "O Dia Não Sei",
+  "142": "Bela Manhã",
+  "143": "Será de Manhã?",
+  "144": "O Romper da Alva",
+  "145": "Jesus Voltará",
+  "146": "Maranata",
+  "147": "Nós O Veremos",
+  "148": "Cristo Vem",
+  "149": "Espero a Manhã Radiosa",
+  "150": "Não Desistir",
+  "151": "Cristo Virá Outra Vez",
+  "152": "Vencendo Vem Jesus",
+  "153": "Já se Vêem os Sinais",
+  "154": "Ó, Vem, Espírito de Amor",
+  "155": "Vive em Mim",
+  "156": "Vem, Espírito Divino",
+  "157": "O Santo Espírito Desceu",
+  "158": "Suave Espírito",
+  "159": "Chuvas de Bênçãos",
+  "160": "Concede-nos o Espírito",
+  "161": "Vem, Santo Espírito Agora",
+  "162": "Que diz a Bíblia?",
+  "163": "Teu Livro é Qual Jardim",
+  "164": "Que Firme Alicerce!",
+  "165": "Dá-me a Bíblia",
+  "166": "Novas de Amor e Vida",
+  "167": "Vem a Cristo",
+  "168": "A Última Hora",
+  "169": "Deixa Entrar o Rei da Glória",
+  "170": "Só um Passo",
+  "171": "Águas da Vida",
+  "172": "Na Cruz Morri por Ti",
+  "173": "Jesus Está Esperando",
+  "174": "Segue-Me",
+  "175": "Manso e Suave",
+  "176": "À Tua Porta Cristo Está",
+  "177": "Ó, Vem, Aflito Coração",
+  "178": "Amor Sem Igual",
+  "179": "Vinde a Mim",
+  "180": "Foge Para o Monte",
+  "181": "Oh, vinde à Fonte",
+  "182": "Cristo te Chama",
+  "183": "Dá Teu Coração a Jesus",
+  "184": "Deixa a Luz do Céu Entrar",
+  "185": "Já Avaliaste o Preço?",
+  "186": "Quem Ouvir as Novas",
+  "187": "Ouvi Jesus a me dizer",
+  "188": "A Nós a Porta Franca Está",
+  "189": "Junto à Cruz",
+  "190": "Seu Maravilhoso Olhar",
+  "191": "Quero Estar ao Pé da Cruz",
+  "192": "Infinita Graça",
+  "193": "Creio em Milagres",
+  "194": "Teus Pecados Brancos se Farão",
+  "195": "Rocha Eterna",
+  "196": "Em Deus Há Livre Perdão",
+  "197": "Cristo Tocou-me",
+  "198": "O Maior Milagre",
+  "199": "Olhai e Vivei",
+  "200": "Tens Vida em Olhar",
+  "201": "Meu Cálice Transborda",
+  "202": "Eis uma Fonte",
+  "203": "Ó Jesus, Habita em Mim",
+  "204": "Maravilhosa Graça",
+  "205": "Alvo Mais que a Neve",
+  "206": "Seu Sangue Tem Poder",
+  "207": "Vida em Olhar",
+  "208": "Graça Excelsa",
+  "209": "Jesus me Remiu",
+  "210": "Perdão, Poder e Paz",
+  "211": "Rude Cruz",
+  "212": "Um Novo Nome Lá na Glória",
+  "213": "Graça de Deus",
+  "214": "Manancial de Toda Bênção",
+  "215": "Remido",
+  "216": "Eu Achei Junto à Cruz",
+  "217": "Ando Sempre Alegre",
+  "218": "A Paz de Deus",
+  "219": "Sempre Alegre",
+  "220": "É Prazer Servir a Cristo",
+  "221": "Mui Triste Eu Andava",
+  "222": "Oh! Que Belo Hino Deus me Deu",
+  "223": "Jesus Achou-me",
+  "224": "Satisfeito Estou com Cristo",
+  "225": "Se Tens Amor",
+  "226": "É Manhã no Coração",
+  "227": "Luz Bendita, Luz Gloriosa",
+  "228": "Eu Ouço um Cantar Divinal",
+  "229": "Teu Coração em Paz",
+  "230": "Sou Feliz com Jesus",
+  "231": "Tenho um Hino em Meu Coração",
+  "232": "Cantarei ao Meus Salvador",
+  "233": "Com Cristo no Meu Coração",
+  "234": "Oh, Dia Feliz!",
+  "235": "Hoje Sou Feliz",
+  "236": "Cantando Vou",
+  "237": "Junto ao Bondoso Deus",
+  "238": "Amor nos Faz Contentes",
+  "239": "Exulta, Meu Coração",
+  "240": "Bendita Segurança",
+  "241": "Cantarei de Jesus Cristo",
+  "242": "Ó Minh’Alma, a Deus Bendize",
+  "243": "Que Te Darei, Meu Mestre?",
+  "244": "Conta as Bênçãos",
+  "245": "Gratidão",
+  "246": "Vinde Vós, Fiéis, Cantar",
+  "247": "Graças",
+  "248": "Desde Que Eu Achei Perdão",
+  "249": "Como Agradecer",
+  "250": "Cantarei de Meu Jesus",
+  "251": "Tem Fé em Deus",
+  "252": "Nunca Desanimes",
+  "253": "Minha Esperança",
+  "254": "Não Consentir!",
+  "255": "Oh! Eu Não Sei, Senhor",
+  "256": "Ó Salvador, Creio em Ti",
+  "257": "Ó Minha’Alma, Espera",
+  "258": "Fé dos Nossos Pais",
+  "259": "Mas Eu Sei em Quem Tenho Crido",
+  "260": "Jesus Contemplará a Fé",
+  "261": "Fé é a Vitória",
+  "262": "Minha Fé Bem Segura Está",
+  "263": "Deus é Sabedor",
+  "264": "Um Dia Ele Esclarecerá",
+  "265": "Eu Creio",
+  "266": "Conformação",
+  "267": "Aprendi o Bom Segredo",
+  "268": "Suas Promessas",
+  "269": "Eu Sei Que Vive o Redentor",
+  "270": "A Fé em Deus",
+  "271": "Que Prazer é Ser de Cristo",
+  "272": "Olha Com Fé Para Cima",
+  "273": "Confia em Deus",
+  "274": "Firme nas Promessas",
+  "275": "Qual Firme Cedro",
+  "276": "Prece Vespertina",
+  "277": "Jesus, Eu Venho a Ti",
+  "278": "Tal Qual Estou",
+  "279": "Viver por Cristo",
+  "280": "O Mestre nos Chama",
+  "281": "Eu Venho a Ti, Senhor",
+  "282": "Tempo de Ser Santo",
+  "283": "No Querer de Deus",
+  "284": "Tudo por Cristo",
+  "285": "Pertenço a Cristo",
+  "286": "Pai, Eu me Achego a Ti",
+  "287": "Minha Entrega",
+  "288": "Ser Igual a Cristo",
+  "289": "Mais Perto da Tua Cruz",
+  "290": "Jesus Sempre Te Amo",
+  "291": "Muitos Há Que Me Contemplam",
+  "292": "Onde Quer Que Seja",
+  "293": "Teu Divinal Amor",
+  "294": "Não Eu, Mas Cristo",
+  "295": "Tudo Entregarei",
+  "296": "Que Faria Cristo?",
+  "297": "Minha Cruz",
+  "298": "Toma, ó Deus, Meu Coração",
+  "299": "Eis-nos Prontos",
+  "300": "Herdeiro do Reino",
+  "301": "Crer e Observar",
+  "302": "Minha Oração",
+  "303": "Se Cristo For Comigo",
+  "304": "Vêem os Outros Cristo em Ti?",
+  "305": "O Teu Querer",
+  "306": "Diz, Senhor",
+  "307": "Cristo nos Conclama",
+  "308": "Brilha no Meio do Teu Viver",
+  "309": "Vamos à Colheita",
+  "310": "O Mestre Chama",
+  "311": "Dai-nos Luz",
+  "312": "Havemos de Colher",
+  "313": "A Grande Comissão",
+  "314": "Guarda, Faz Troar ao Longe",
+  "315": "Hoje Ajuda a Alguém",
+  "316": "Não me Falaram de Cristo",
+  "317": "Sobre o Altar",
+  "318": "Servi Alegremente",
+  "319": "Mãos ao Trabalho",
+  "320": "A Todo Semelhante Meu",
+  "321": "Ao Mundo Vou Contar",
+  "322": "No Serviço do Meu Rei",
+  "323": "Eis de Cristo a Voz Que Chama",
+  "324": "Mãos",
+  "325": "As Novas do Evangelho",
+  "326": "Vaso de Benção",
+  "327": "Mensagem ao Mundo",
+  "328": "Ide!",
+  "329": "Trabalho Cristão",
+  "330": "Trabalhar e Orar",
+  "331": "As Searas Maduras",
+  "332": "Compensa Servir a Jesus",
+  "333": "Há Um Dever",
+  "334": "Sou Peregrino e Forasteiro",
+  "335": "Oh! Quão Doces as Novas",
+  "336": "Almejo o Lar",
+  "337": "Sou Forasteiro Aqui",
+  "338": "Brilho Celeste",
+  "339": "Inda é Longe Canaã?",
+  "340": "Saudade",
+  "341": "Vinde Fiéis",
+  "342": "Grande Comandante",
+  "343": "Vamos Batalhar",
+  "344": "Ó Cristãos, Avante!",
+  "345": "Lutai por Cristo",
+  "346": "Cristãos, Despertai!",
+  "347": "O Pendão Real",
+  "348": "Quantos Fiéis Descansam do Labor",
+  "349": "Consolação",
+  "350": "Eu Pertenço ao Meu Rei",
+  "351": "Nunca me Deixar",
+  "352": "Meu Refúgio Está no Monte",
+  "353": "Meu Jesus me Guia Sempre",
+  "354": "Entrega a Deus",
+  "355": "Oh, Não Temas, Sou Contigo",
+  "356": "Conduze-me, Meu Mestre",
+  "357": "Sob Suas Asas",
+  "358": "Guia Cristo, Minha Nau",
+  "359": "Dia a Dia",
+  "360": "Fixa Teus Olhos no Mestre",
+  "361": "Ó Tu Que Aflito Estás",
+  "362": "Cristo Ajudará",
+  "363": "Terra de Beulá",
+  "364": "Sombras",
+  "365": "Vede o Lírio a Florescer",
+  "366": "O Anjo do Senhor",
+  "367": "Ao Passares Pelas Águas",
+  "368": "Mágoas",
+  "369": "Segura Minha Mão",
+  "370": "Cada Momento",
+  "371": "Cuidará de Mim Também",
+  "372": "Meu Jesus me Guia os Passos",
+  "373": "Deus Cuidará de Ti",
+  "374": "Abrigo na Rocha",
+  "375": "Ao Tomar Minha Frágil Mão",
+  "376": "Guia-me, Meu Salvador",
+  "377": "Refúgio em Temporal",
+  "378": "Alguém me Vê",
+  "379": "Ó Mestre, o Mar se Revolta",
+  "380": "Ó Amante de Minh’Alma",
+  "381": "Jesus Proverá",
+  "382": "Não Ando Só",
+  "383": "Importará?",
+  "384": "Jesus Me Guia",
+  "385": "Deus Está nas Sombras",
+  "386": "Nunca Te Deixarei",
+  "387": "Deus Vos Guarde",
+  "388": "Vem, Alma Cansada",
+  "389": "Nas Agruras Desta Vida",
+  "390": "Olhando Para Cima",
+  "391": "Cada Vez Mais Puro",
+  "392": "Bem Junto a Cristo",
+  "393": "Sentado às Ribas d’Água Viva",
+  "394": "De Ti Careço, ó Deus",
+  "395": "Jesus, Pastor Amado",
+  "396": "Ouve-nos Pastor Divino",
+  "397": "Comigo Habita",
+  "398": "Sonda-me, o Deus",
+  "399": "Salva-me Também",
+  "400": "Quero Ter Jesus Comigo",
+  "401": "Abre, Senhor, os Olhos Meus",
+  "402": "Fala à Minh’Alma",
+  "403": "Mais de Cristo",
+  "404": "Ó Deus, Contigo Almejo Andar",
+  "405": "Vem, Jesus, nos Despertar",
+  "406": "Em Mim Vem Habitar",
+  "407": "Ao Teu Lado Quero Andar",
+  "408": "Dá-me Tua Paz",
+  "409": "Rosa de Saron",
+  "410": "Faz Brilhar a Tua Luz",
+  "411": "Súplica",
+  "412": "Comunhão Preciosa",
+  "413": "Lugar de Paz",
+  "414": "Santa Hora de Oração",
+  "415": "Só, com Teu Deus",
+  "416": "Ao Pé da Cruz de Cristo",
+  "417": "Meu Deus e Eu",
+  "418": "O Jardim de Oração",
+  "419": "Bendita Hora de Oração",
+  "420": "Oh! Que Amigo em Cristo Temos",
+  "421": "Brando Qual Coro Celeste",
+  "422": "Assentado aos Pés de Cristo",
+  "423": "Música Celeste",
+  "424": "Como a Brisa Suave",
+  "425": "Que Tempo Já Faz?",
+  "426": "No Jardim",
+  "427": "Mais Perto Quero Estar",
+  "428": "Glória Perene",
+  "429": "Eu Face a Face Vê-Lo-ei",
+  "430": "O Eterno Lar",
+  "431": "Sim, Glória Haverá no Final",
+  "432": "Hei de Ver o Rei",
+  "433": "O Triunfo do Messias",
+  "434": "Quando For Chamado",
+  "435": "Estrelas Terei",
+  "436": "Que Será Ver a Cristo",
+  "437": "Vitória em Cristo",
+  "438": "Hei de Vê-Lo",
+  "439": "Primeiro Quero Ver Meu Salvador",
+  "440": "Para Além das Montanhas",
+  "441": "Junto ao Rio Jordão",
+  "442": "Tão Grato Me é Lembrar",
+  "443": "Eis Que as Estrelas Vêm",
+  "444": "Face a Face",
+  "445": "As Riquezas Mundanas Nada Valem",
+  "446": "Junto ao Trono de Deus",
+  "447": "Almas Gêmeas",
+  "448": "Duas Vidas",
+  "449": "Perfeito Amor",
+  "450": "Abençoa Este Lar",
+  "451": "Recordação da Infância",
+  "452": "Meu Nome na Oração",
+  "453": "Amor no Lar",
+  "454": "Vem Entre Nós Morar",
+  "455": "Oração Para Uma Criança",
+  "456": "Sabes Quantas Estrelinhas?",
+  "457": "Sim, Cristo me Ama",
+  "458": "Vinde, Meninos",
+  "459": "Cristo Ama as Criancinhas",
+  "460": "Jesus Me Quer Bem",
+  "461": "Deus Sempre me Ama",
+  "462": "Jóias Preciosas",
+  "463": "Brilhando, Brilhando!",
+  "464": "Belas Mãozinhas",
+  "465": "Brilhemos por Jesus",
+  "466": "Louvai-O",
+  "467": "Ouço o Clamor do Bom Pastor",
+  "468": "Preceitos Para os Pequenos",
+  "469": "Oh! Que Esperança!",
+  "470": "O Senhor Está Aqui",
+  "471": "Confiei no Meus Senhor",
+  "472": "Deus é Tão Bom",
+  "473": "Maravilhoso És, Meu Mestre",
+  "474": "Seguindo a Jesus",
+  "475": "Diante da Face de Cristo",
+  "476": "Eu Achei",
+  "477": "Canção da Vida",
+  "478": "Jesus, Tu És a Minha Vida",
+  "479": "Querido Jesus",
+  "480": "Em Tuas Mãos",
+  "481": "Nos Passos de Jesus",
+  "482": "Jesus Precisa de Ti",
+  "483": "Partilhai Vossa Fé",
+  "484": "Faze Como Daniel",
+  "485": "Levantai-vos, Jovens",
+  "486": "Sal da Terra",
+  "487": "Cristo, Conta Comigo Agora!",
+  "488": "Novo Canto Há em Meu Ser",
+  "489": "Grande Alegria",
+  "490": "Caminhando",
+  "491": "Além do Céu Azul",
+  "492": "Lado a Lado",
+  "493": "Minha Mão em Tua Mão",
+  "494": "Vem Dedicar-te, ó Mocidade",
+  "495": "Haja Paz na Terra",
+  "496": "Cristo, Dá-nos Tua Paz",
+  "497": "Queremos Dar Louvor",
+  "498": "Nada Impossível É",
+  "499": "Não Me Esqueci de Ti",
+  "500": "Deus Sabe, Deus Ouve, Deus Vê",
+  "501": "Mansão Sobre o Monte",
+  "502": "Vaso Novo",
+  "503": "Deixa-me Contigo Andar",
+  "504": "Da Igreja o Fundamento",
+  "505": "Somos um Pequeno Povo",
+  "506": "Fortalece Tua Igreja",
+  "507": "Ó, Vem à Igreja Comigo",
+  "508": "Rumo à Escola Sabatina",
+  "509": "A Escola Sabatina",
+  "510": "Meu Jesus Está Chamando",
+  "511": "Oh, Que Belos Hinos",
+  "512": "Às Águas do Jordão",
+  "513": "As Águas Batismais",
+  "514": "O Alvo Supremo",
+  "515": "Importa Renascer",
+  "516": "Agora Posso Ver",
+  "517": "Volto ao Lar",
+  "518": "A Jesus Seguir Eu Quero",
+  "519": "O Pão da Vida",
+  "520": "A Ceia do Senhor",
+  "521": "Senhor, Tu nos Convidas",
+  "522": "Pelo Pão Nós Oramos",
+  "523": "Envio a Ti",
+  "524": "Quem se Dispõe a Ir?",
+  "525": "Obedecer é Melhor",
+  "526": "A Lei do Meu Senhor",
+  "527": "Sábado do Meu Senhor",
+  "528": "Sábado",
+  "529": "A Semana Já Passou",
+  "530": "O Sábado Chegou",
+  "531": "Do Santo Sábado Es Senhor",
+  "532": "Bem-vindo o Sábado",
+  "533": "Cristo Salva",
+  "534": "Salvo em Jesus",
+  "535": "Para o Céu por Jesus Irei",
+  "536": "Por um Pecador Qual Eu",
+  "537": "Cristo Salva o Pecador",
+  "538": "Ó, Vem a Jesus",
+  "539": "Justificado",
+  "540": "A Revelação da Cruz",
+  "541": "De Jesus a Doce Voz",
+  "542": "Jesus é o Salvador",
+  "543": "Na Balança do Senhor",
+  "544": "O Juízo",
+  "545": "Vem o Grande Dia",
+  "546": "Quando o Livro Aberto For",
+  "547": "Oh! Bela Terra de Esplendor",
+  "548": "Há um País de Eterna Luz",
+  "549": "A Glória Suprema",
+  "550": "Marchando Para Sião",
+  "551": "Muito Além do Sol",
+  "552": "Cristo Foi Preparar-nos Lugar",
+  "553": "Há um Rio Cristalino",
+  "554": "Vamos Ver Jesus Ali",
+  "555": "Até Então",
+  "556": "A Bela Cidade",
+  "557": "Grandes Coisas, Mui Gloriosas",
+  "558": "Meu Doce Lar",
+  "559": "Feliz Manhã",
+  "560": "A Cidade de Ouro e Cristal",
+  "561": "No Celeste Lar Glorioso",
+  "562": "Quão Doce é a Promessa",
+  "563": "Querido Lar",
+  "564": "Jamais se Diz Adeus Ali",
+  "565": "Oh! Nunca Separar!",
+  "566": "Doce Lar",
+  "567": "A Cidade de Luz",
+  "568": "Lar, Doce Lar",
+  "569": "Oh, Vale do Éden, Formoso!",
+  "570": "Além do Rio",
+  "571": "Lindo País",
+  "572": "Lar Feliz",
+  "573": "O Senhor Está em Seu Templo",
+  "574": "Deus Está Presente",
+  "575": "Silêncio",
+  "576": "Pai, Sê Presente",
+  "577": "Santo És, Senhor",
+  "578": "Sinto a Presença do Senhor",
+  "579": "Eu Te Amo, ó Deus",
+  "580": "Invocação",
+  "581": "Adoração",
+  "582": "Vem, Senhor",
+  "583": "Glória a Deus",
+  "584": "Oh, Como é Bom Louvar",
+  "585": "Oh! Adorai",
+  "586": "Doxologia",
+  "587": "Santo, Santo",
+  "588": "Bendito Jesus!",
+  "589": "A Melhor Dádiva",
+  "590": "Adoração a Ti, Senhor",
+  "591": "Ofertório",
+  "592": "Pai, Imploramos",
+  "593": "Ao Orarmos, Senhor",
+  "594": "Ouve-nos, Senhor",
+  "595": "Ao Meu Coração",
+  "596": "Vem Morar em Mim",
+  "597": "Humilde Oração",
+  "598": "Vem, Espírito Santo",
+  "599": "Paz",
+  "600": "Deus Esteja em Mim",
+  "601": "A Mão de Deus",
+  "602": "Graça, Amor e Comunhão",
+  "603": "Benditos Laços",
+  "604": "Preitos de Louvor",
+  "605": "Vem Despedir-nos",
+  "606": "Amigo, Não Saia Sem Cristo",
+  "607": "Fim de Culto",
+  "608": "Que Deus Te Abençoe",
+  "609": "Pai Nosso",
+  "610": "Améns"
+};
+
+const PT_STOPWORDS = new Set(['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'de', 'do', 'da', 'dos', 'das', 'e', 'em', 'no', 'na', 'nos', 'nas', 'ao', 'aos', 'por', 'para', 'pra', 'com', 'que', 'se']);
+
+function stripDiacriticsAndPunct(value) {
+  return String(value || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('pt-BR')
+    .replace(/[’'`´]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim().replace(/\s+/g, ' ');
+}
+
+function normalizeHymnTitle(value) {
+  return stripDiacriticsAndPunct(value)
+    .replace(/\b(hino|hinario|novo|antigo|cpb|iasd|nº|no|num|numero|playback|pb|cantado|instrumental|letra|slide|slides)\b/gi, ' ')
+    .replace(/\b0*\d{1,4}[a-z]?\b/g, ' ')
+    .trim().replace(/\s+/g, ' ');
+}
+
+function getSignificantTokens(normStr) {
+  return normStr
+    .split(' ')
+    .filter(t => t && !PT_STOPWORDS.has(t));
+}
+
+function levenshteinDistance(a, b) {
+  if (a === b) return 0;
+  const la = a.length, lb = b.length;
+  if (!la) return lb;
+  if (!lb) return la;
+  if (Math.abs(la - lb) > 4) return 99;
+  const dp = Array.from({ length: lb + 1 }, (_, j) => j);
+  for (let i = 1; i <= la; i++) {
+    let prev = dp[0];
+    dp[0] = i;
+    for (let j = 1; j <= lb; j++) {
+      const temp = dp[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+      prev = temp;
+    }
+  }
+  return dp[lb];
+}
+
+function tokensRoughlyMatch(t1, t2) {
+  if (t1 === t2) return true;
+  if (t1.length >= 4 && t2.length >= 4) {
+    if (t1.startsWith(t2) || t2.startsWith(t1)) return true;
+    const maxDist = Math.max(t1.length, t2.length) >= 5 ? 2 : 1;
+    return levenshteinDistance(t1, t2) <= maxDist;
+  }
+  if (t1.length >= 3 && t2.length >= 3) {
+    return levenshteinDistance(t1, t2) <= 1;
+  }
+  return false;
+}
+
+function computeTitleSimilarity(candidateNorm, officialNorm) {
+  if (!candidateNorm || !officialNorm) return 0;
+  if (candidateNorm === officialNorm) return 1;
+
+  const candTokens = getSignificantTokens(candidateNorm);
+  const offTokens = getSignificantTokens(officialNorm);
+  if (!candTokens.length || !offTokens.length) return 0;
+
+  let matchedOff = 0;
+  for (const ot of offTokens) {
+    if (candTokens.some(ct => tokensRoughlyMatch(ct, ot))) {
+      matchedOff++;
+    }
+  }
+  let matchedCand = 0;
+  for (const ct of candTokens) {
+    if (offTokens.some(ot => tokensRoughlyMatch(ct, ot))) {
+      matchedCand++;
+    }
+  }
+
+  const recall = matchedOff / offTokens.length;
+  const precision = matchedCand / candTokens.length;
+  if (recall === 0 || precision === 0) return 0;
+  return (2 * recall * precision) / (recall + precision);
+}
+
+const OFFICIAL_NUMBER_BY_TITLE = new Map(
+  Object.entries(OFFICIAL_HYMN_TITLES).map(([number, title]) =>
+    [normalizeHymnTitle(title), String(number)])
+);
+
+for (const [alias, num] of Object.entries(OFFICIAL_TITLE_ALIASES)) {
+  const normAlias = normalizeHymnTitle(alias);
+  if (normAlias && !OFFICIAL_NUMBER_BY_TITLE.has(normAlias)) {
+    OFFICIAL_NUMBER_BY_TITLE.set(normAlias, String(num));
+  }
+}
+
+const OFFICIAL_ENTRIES_FOR_FUZZY = Array.from(OFFICIAL_NUMBER_BY_TITLE.entries()).map(([normTitle, num]) => ({
+  normTitle,
+  num,
+  tokens: getSignificantTokens(normTitle)
+}));
+
+
+const OLD_NUMBER_BY_TITLE = new Map(
+  Object.entries(OLD_HYMNAL_TITLES).map(([number, title]) =>
+    [normalizeHymnTitle(title), String(number)])
+);
+
+const OLD_ENTRIES_FOR_FUZZY = Object.entries(OLD_HYMNAL_TITLES).map(([num, title]) => ({
+  num: String(num),
+  normTitle: normalizeHymnTitle(title)
+}));
+
+function resolveOldHymnalNumberByTitle(rawText) {
+  const norm = normalizeHymnTitle(rawText);
+  if (!norm) return '';
+  if (OLD_NUMBER_BY_TITLE.has(norm)) return OLD_NUMBER_BY_TITLE.get(norm);
+  const stripped = norm.replace(/^(o|a|os|as|um|uma|meu|minha|nosso|nossa)\s+/, '').trim();
+  if (stripped && OLD_NUMBER_BY_TITLE.has(stripped)) return OLD_NUMBER_BY_TITLE.get(stripped);
+  let bestScore = 0;
+  let bestNum = '';
+  for (const entry of OLD_ENTRIES_FOR_FUZZY) {
+    const score = computeTitleSimilarity(norm, entry.normTitle);
+    if (score > bestScore) {
+      bestScore = score;
+      bestNum = entry.num;
+    }
+  }
+  return bestScore >= 0.75 ? bestNum : '';
+}
+
+// Multi-monitor & projector window state
+let detectedScreens = [];
+let projectorWin = null;
+let isProjecting = false;
+
+// Slide & audio sync state
+let currentSlideIndex = 0;
+let currentSlideList = [];
+let autoSyncEnabled = true;
+let activeAudioEl = null;
+let leadTimeSec = 0.85; // Louvor JA style anticipation: lyric appears ~0.85s before vocal entry
+let manualSeekLockUntil = 0; // Prevents timeupdate from snapping back right after manual slide change
+
+const $ = id => document.getElementById(id);
+
+function revokeActiveUrls() {
+  for (const url of activeUrls) {
+    URL.revokeObjectURL(url);
+  }
+  activeUrls = [];
+
+  for (const url of mainSlideImgCache.values()) {
+    URL.revokeObjectURL(url);
+  }
+  mainSlideImgCache.clear();
+
+  if (projectorWin && !projectorWin.closed) {
+    for (const url of projSlideImgCache.values()) {
+      try { projectorWin.URL.revokeObjectURL(url); } catch {}
+    }
+  }
+  projSlideImgCache.clear();
+}
+
+function getMainSlideImageUrl(bytes) {
+  if (!bytes) return '';
+  if (mainSlideImgCache.has(bytes)) return mainSlideImgCache.get(bytes);
+  const url = URL.createObjectURL(new Blob([bytes]));
+  mainSlideImgCache.set(bytes, url);
+  return url;
+}
+
+function getProjSlideImageUrl(win, bytes) {
+  if (!bytes || !win || win.closed) return '';
+  if (projSlideImgCache.has(bytes)) return projSlideImgCache.get(bytes);
+  const url = win.URL.createObjectURL(new win.Blob([bytes]));
+  projSlideImgCache.set(bytes, url);
+  return url;
+}
+
+function trackUrl(blob) {
+  const url = URL.createObjectURL(blob);
+  activeUrls.push(url);
+  return url;
+}
+
+function normalizeZipPath(p) {
+  return String(p || '').replace(/\\/g, '/').replace(/^\.?\//, '').toLowerCase();
+}
+
+function getTitle(file) {
+  if (file._manualTitle) return file._manualTitle;
+  if (file._slja?.title) return file._slja.title;
+  // Preserva o nome original do arquivo (oculta apenas a extensão na exibição, sem renomear o arquivo no disco)
+  return file.name.replace(/\.[^.]+$/, '').trim();
+}
+
+function resolveCpbNumberByTitle(rawText, variantHint = '') {
+  const norm = normalizeHymnTitle(rawText);
+  if (!norm) return '';
+
+  let matchedNum = '';
+  if (OFFICIAL_NUMBER_BY_TITLE.has(norm)) {
+    matchedNum = OFFICIAL_NUMBER_BY_TITLE.get(norm);
+  } else {
+    const stripped = norm.replace(/^(o|a|os|as|um|uma|meu|minha|nosso|nossa)\s+/, '').trim();
+    if (stripped && OFFICIAL_NUMBER_BY_TITLE.has(stripped)) {
+      matchedNum = OFFICIAL_NUMBER_BY_TITLE.get(stripped);
+    } else {
+      // Reconhecimento aproximado mesmo quando o nome do arquivo tem pequenas diferenças nas palavras
+      let bestScore = 0;
+      let bestNum = '';
+      for (const entry of OFFICIAL_ENTRIES_FOR_FUZZY) {
+        const score = computeTitleSimilarity(norm, entry.normTitle);
+        if (score > bestScore) {
+          bestScore = score;
+          bestNum = entry.num;
+        }
+      }
+      if (bestScore >= 0.72) {
+        matchedNum = bestNum;
+      }
+    }
+  }
+
+  // Mantém 587A e 587B identificáveis separadamente quando o título/arquivo corresponde ao hino 587
+  if (matchedNum && matchedNum.replace(/[A-Z]+$/, '') === '587') {
+    const hint = String(variantHint || rawText || '').toUpperCase();
+    if (/\b587\s*B\b|\(\s*B\s*\)|[-_\s]B$/.test(hint)) return '587B';
+    if (/\b587\s*A\b|\(\s*A\s*\)|[-_\s]A$/.test(hint)) return '587A';
+  }
+
+  return matchedNum;
+}
+
+function normalizeHymnCode(raw, maxNum = 610) {
+  const m = String(raw || '').trim().toUpperCase().match(/^0*(\d{1,3})\s*([A-Z]?)$/);
+  if (!m) return '';
+  const n = Number(m[1]);
+  if (n < 1 || n > maxNum) return '';
+  return `${n}${m[2]}`;
+}
+
+function getNumber(file) {
+  if (file._cachedNumber !== undefined) return file._cachedNumber;
+  const maxNum = file._category === 'antigo' ? 610 : 600;
+  if (file._manualNumber) {
+    file._cachedNumber = normalizeHymnCode(file._manualNumber, maxNum) || String(file._manualNumber).trim();
+    return file._cachedNumber;
+  }
+
+  const baseName = String(file.name || '').replace(/\.[^.]+$/, '');
+  const fromFileStart = baseName.match(/^\s*0*(\d{1,3}\s*[A-Za-z]?)\s*(?:[-–—_.:)\]]|\s|$)/);
+  if (fromFileStart) {
+    const code = normalizeHymnCode(fromFileStart[1], maxNum);
+    if (code) { file._cachedNumber = code; return code; }
+  }
+
+  const fromFileExplicit = baseName.match(/\b(?:hino|ha|n[ºo°]|num(?:ero)?)\s*0*(\d{1,3}\s*[A-Za-z]?)\b/i);
+  if (fromFileExplicit) {
+    const code = normalizeHymnCode(fromFileExplicit[1], maxNum);
+    if (code) { file._cachedNumber = code; return code; }
+  }
+
+  const title = getTitle(file);
+  const fromTitleStart = title.match(/^\s*0*(\d{1,3}\s*[A-Za-z]?)\s*(?:[-–—_.:)\]]|\s|$)/);
+  if (fromTitleStart) {
+    const code = normalizeHymnCode(fromTitleStart[1], maxNum);
+    if (code) { file._cachedNumber = code; return code; }
+  }
+
+  if (file._category === 'antigo') {
+    file._cachedNumber = resolveOldHymnalNumberByTitle(title) || resolveOldHymnalNumberByTitle(baseName) || '';
+    return file._cachedNumber;
+  }
+  file._cachedNumber = resolveCpbNumberByTitle(title, `${baseName} ${title}`) || resolveCpbNumberByTitle(baseName, baseName) || '';
+  return file._cachedNumber;
+}
+
+function typeName(file) {
+  if (file._slja) return 'Hinário Louvor JA';
+  const ext = file.name.split('.').pop().toLowerCase();
+  return ({
+    mp3: 'Áudio MP3', wav: 'Áudio WAV', ogg: 'Áudio OGG', m4a: 'Áudio M4A',
+    mp4: 'Vídeo MP4', pdf: 'Documento PDF', txt: 'Letra TXT', md: 'Texto',
+    jpg: 'Imagem', jpeg: 'Imagem', png: 'Imagem', webp: 'Imagem'
+  })[ext] || ext.toUpperCase();
+}
+
+function decodeText(bytes) {
+  try {
+    return new TextDecoder('windows-1252').decode(bytes);
+  } catch {
+    return new TextDecoder().decode(bytes);
+  }
+}
+
+/* ---------------- Multi-Monitor Detection & Selection ---------------- */
+function populateScreenSelect(screens) {
+  const sel = $('screenSelect');
+  if (!sel) return;
+  const prevVal = localStorage.getItem('hinario_projection_monitor_v1') || sel.value || 'auto';
+  sel.innerHTML = '';
+  const auto = document.createElement('option');
+  auto.value = 'auto';
+  auto.textContent = 'Automático (monitor secundário)';
+  sel.appendChild(auto);
+
+  if (!screens || !screens.length) {
+    $('screenStatus').textContent = 'Não foi possível listar os monitores. O modo automático ficará disponível.';
+    sel.value = 'auto';
+    return;
+  }
+
+  screens.forEach((s, idx) => {
+    const opt = document.createElement('option');
+    opt.value = String(s.id ?? idx);
+    const size = s.size || s.bounds || s;
+    opt.textContent = `${s.label || `Monitor ${idx + 1}`} — ${size.width || '?'}×${size.height || '?'}${s.isPrimary ? ' (Principal)' : ' (Secundário)'}`;
+    sel.appendChild(opt);
+  });
+  if (Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
+  else sel.value = 'auto';
+  $('screenStatus').textContent = `${screens.length} monitor(es) detectado(s).`;
+}
+
+async function detectMonitors(userInitiated = false) {
+  try {
+    if (window.electronAPI?.getDisplays) {
+      detectedScreens = await window.electronAPI.getDisplays();
+    } else if ('getScreenDetails' in window) {
+      const details = await window.getScreenDetails();
+      detectedScreens = Array.from(details.screens || []).map((s, idx) => ({
+        id: String(idx), label: s.label, left: s.left, top: s.top,
+        width: s.width, height: s.height, isPrimary: s.isPrimary
+      }));
+    } else {
+      detectedScreens = [];
+    }
+    populateScreenSelect(detectedScreens);
+    return detectedScreens;
+  } catch (err) {
+    console.warn('Falha ao detectar monitores:', err);
+    if (userInitiated) $('screenStatus').textContent = `Falha ao detectar monitores: ${err?.message || err}`;
+    detectedScreens = [];
+    populateScreenSelect([]);
+    return [];
+  }
+}
+
+function getTargetMonitorBounds() {
+  const selVal = $('screenSelect')?.value || 'auto';
+  try { localStorage.setItem('hinario_projection_monitor_v1', selVal); } catch {}
+  if (!detectedScreens.length) return null;
+  if (selVal === 'auto' && detectedScreens.length === 1) return null;
+  let chosen;
+  if (selVal !== 'auto') chosen = detectedScreens.find(s => String(s.id) === String(selVal));
+  if (!chosen) chosen = detectedScreens.find(s => !s.isPrimary) || detectedScreens.find(s => s.isPrimary) || detectedScreens[0];
+  if (!chosen) return null;
+  const b = chosen.bounds || chosen.workArea || chosen;
+  return {
+    left: b.x ?? b.left ?? 0,
+    top: b.y ?? b.top ?? 0,
+    width: b.width || 1280,
+    height: b.height || 720,
+    isExternal: !chosen.isPrimary || detectedScreens.length > 1
+  };
+}
+
+$('detectScreensBtn')?.addEventListener('click', () => detectMonitors(true));
+$('screenSelect')?.addEventListener('change', () => {
+  const val = $('screenSelect').value;
+  try { localStorage.setItem('hinario_projection_monitor_v1', val); } catch {}
+  $('screenStatus').textContent = 'Monitor de destino atualizado. A próxima projeção usará esta tela.';
+});
+
+function ensureProjectorWindow() {
+  const bounds = getTargetMonitorBounds();
+  if (!bounds) return null;
+
+  if (projectorWin && !projectorWin.closed) {
+    try {
+      projectorWin.moveTo(bounds.left, bounds.top);
+      projectorWin.resizeTo(bounds.width, bounds.height);
+      return projectorWin;
+    } catch {
+      projectorWin = null;
+    }
+  }
+
+  projSlideImgCache.clear();
+  const features = `popup=yes,left=${bounds.left},top=${bounds.top},width=${bounds.width},height=${bounds.height},menubar=no,toolbar=no,location=no,status=no`;
+  const win = window.open('', 'HinarioProjecaoTV', features);
+  if (!win) return null;
+
+  win.document.open();
+  win.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Projeção — Hinário Adventista</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100vw;height:100vh;background:#05080c;color:#fff;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;user-select:none;cursor:none}
+.stage{position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:#05080c;overflow:hidden}
+.bg{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:#05080c}
+.bg.hidden{display:none}
+.overlay{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:5vh 6vw;text-align:center}
+.stage.has-bg .overlay{background:rgba(5,9,14,.46)}
+.text{white-space:pre-line;font-size:clamp(32px,5vw,76px);line-height:1.36;font-weight:700;color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.92);max-width:92vw;margin:0}
+</style>
+</head>
+<body>
+  <div class="stage" id="pStage">
+    <img class="bg hidden" id="pBg" alt="">
+    <div class="overlay"><p class="text" id="pText"></p></div>
+  </div>
+
+
+<!-- Modal de Confirmação de Atualização -->
+<div class="app-dialog-backdrop hidden" id="updateConfirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="updateConfirmTitle">
+  <div class="app-dialog-box">
+    <h3 class="app-dialog-title" id="updateConfirmTitle">Atualização Disponível</h3>
+    <p class="app-dialog-desc" id="updateConfirmDesc">
+      Uma nova atualização do Hinário Adventista Taquari está disponível. Deseja baixar e atualizar agora?
+    </p>
+    <div id="updateModalProgressWrap" class="hidden" style="margin: 12px 0;">
+      <div style="background: rgba(0,0,0,0.12); border-radius: 6px; height: 12px; overflow: hidden;">
+        <div id="updateModalProgressBar" style="width: 0%; height: 100%; background: var(--green); transition: width 0.2s;"></div>
+      </div>
+      <p id="updateModalProgressText" style="font-size: 12.5px; margin-top: 6px; color: var(--muted);">Baixando: 0%</p>
+    </div>
+    <div class="app-dialog-actions" id="updateConfirmActions">
+      <button type="button" class="app-dialog-cancel" id="updateBtnNo">NÃO</button>
+      <button type="button" class="app-dialog-confirm" id="updateBtnYes">SIM</button>
+    </div>
+    <div class="app-dialog-actions hidden" id="updateInstallActions">
+      <button type="button" class="app-dialog-confirm" id="updateBtnInstall" style="width: 100%;">Instalar e reiniciar agora</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>`);
+  win.document.close();
+
+  // Single ESC or Arrow keys inside projector window work seamlessly
+  win.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeActiveHymn();
+    } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      goToSlide(currentSlideIndex + 1, { seekAudio: true });
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goToSlide(currentSlideIndex - 1, { seekAudio: true });
+    }
+  }, true);
+
+  win.addEventListener('dblclick', () => {
+    const el = win.document.documentElement;
+    if (!win.document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  });
+
+  try {
+    win.moveTo(bounds.left, bounds.top);
+    win.resizeTo(bounds.width, bounds.height);
+    if (win.document.documentElement.requestFullscreen) {
+      win.document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } catch {}
+
+  projectorWin = win;
+  return win;
+}
+
+/* ---------------- ZIP & .SLJA Parsing ---------------- */
+async function unzipEntries(file) {
+  const buf = await file.arrayBuffer();
+  const view = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+  let eocd = -1;
+
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) throw new Error('Pacote ZIP não reconhecido');
+
+  const count = view.getUint16(eocd + 10, true);
+  const cdOffset = view.getUint32(eocd + 16, true);
+  let pos = cdOffset;
+  const entries = {};
+
+  for (let n = 0; n < count; n++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) throw new Error('Estrutura ZIP inválida');
+    const method = view.getUint16(pos + 10, true);
+    const csize = view.getUint32(pos + 20, true);
+    const nlen = view.getUint16(pos + 28, true);
+    const elen = view.getUint16(pos + 30, true);
+    const clen = view.getUint16(pos + 32, true);
+    const lhoff = view.getUint32(pos + 42, true);
+
+    const rawName = new TextDecoder().decode(u8.slice(pos + 46, pos + 46 + nlen));
+    const name = normalizeZipPath(rawName);
+
+    const lp = lhoff;
+    const ln = view.getUint16(lp + 26, true);
+    const le = view.getUint16(lp + 28, true);
+    const dataStart = lp + 30 + ln + le;
+    const compressed = u8.slice(dataStart, dataStart + csize);
+
+    let bytes = null;
+    if (method === 0) {
+      bytes = compressed;
+    } else if (method === 8) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Seu navegador não oferece suporte à leitura offline deste pacote.');
+      }
+      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+
+    if (bytes && name) {
+      entries[name] = bytes;
+    }
+    pos += 46 + nlen + elen + clen;
+  }
+
+  return entries;
+}
+
+function findEntryBytes(entries, targetPath) {
+  const clean = normalizeZipPath(targetPath);
+  if (!clean) return null;
+  if (entries[clean]) return entries[clean];
+  const base = clean.split('/').pop();
+  const matchKey = Object.keys(entries).find(k => k === clean || k.endsWith('/' + clean) || (base && k.endsWith('/' + base)));
+  return matchKey ? entries[matchKey] : null;
+}
+
+function parseTimeValue(rawVal, unitHint = '') {
+  if (rawVal === undefined || rawVal === null) return null;
+  const s = String(rawVal).trim().replace(',', '.');
+  if (!s) return null;
+  if (/^\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s)) {
+    const parts = s.split(':').map(Number);
+    if (parts.some(Number.isNaN)) return null;
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  const num = Number(s);
+  if (Number.isNaN(num) || num < 0) return null;
+  if (unitHint === 'ms') return num / 1000;
+  if (unitHint === 's') return num;
+  return num >= 1000 ? num / 1000 : num;
+}
+
+function extractSlideTime(obj, unitHint = '') {
+  const keys = ['tempo', 'inicio', 'start', 'time', 'segundo', 'segundos', 'posicao', 'pos', 'cue'];
+  for (const k of keys) {
+    if (obj[k] !== undefined) {
+      const t = parseTimeValue(obj[k], unitHint);
+      if (t !== null) return t;
+    }
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    if (/tempo|inicio|start|time|seg|cue/i.test(k) && !/fim|end|dur/i.test(k)) {
+      const t = parseTimeValue(v, unitHint);
+      if (t !== null) return t;
+    }
+  }
+  return null;
+}
+
+async function parseSlja(file) {
+  const entries = await unzipEntries(file);
+  const key = Object.keys(entries).find(k => k.endsWith('slides.lja'));
+  if (!key) throw new Error('Não encontrei slides.lja dentro deste arquivo.');
+
+  const raw = decodeText(entries[key]);
+  const sections = raw.split(/\r?\n(?=\[)/);
+  let general = {};
+  const rawSlides = [];
+  const syncMap = {};
+
+  for (const section of sections) {
+    const lines = section.split(/\r?\n/);
+    const head = (lines.shift() || '').trim();
+    const obj = {};
+    for (const line of lines) {
+      const ix = line.indexOf('=');
+      if (ix > 0) obj[line.slice(0, ix).trim()] = line.slice(ix + 1).trim();
+    }
+    if (head === '[Geral]') {
+      general = obj;
+    } else if (/^\[Slide:(\d+)\]/i.test(head)) {
+      const m = head.match(/^\[Slide:(\d+)\]/i);
+      obj._num = Number(m[1]);
+      rawSlides.push(obj);
+    } else if (/^\[(Tempo|Tempos|Sincronizacao|Sincronia|Sync)\]/i.test(head)) {
+      for (const [k, v] of Object.entries(obj)) {
+        const sm = k.match(/(\d+)/);
+        const t = parseTimeValue(v);
+        if (sm && t !== null) syncMap[Number(sm[1])] = t;
+      }
+    }
+  }
+
+  const rawNums = rawSlides
+    .map(s => {
+      for (const k of ['tempo', 'inicio', 'start', 'time', 'segundo', 'segundos', 'posicao', 'pos']) {
+        if (s[k] !== undefined && !String(s[k]).includes(':')) {
+          const n = Number(String(s[k]).replace(',', '.'));
+          if (!Number.isNaN(n)) return n;
+        }
+      }
+      return null;
+    })
+    .filter(n => n !== null);
+  const unitHint = rawNums.some(n => n >= 600) ? 'ms' : (rawNums.length ? 's' : '');
+
+  const cover = rawSlides.find(s => String(s.tipo || '').toUpperCase() === 'CAPA' && s.letra);
+  const title = (cover?.letra || file.name.replace(/\.slja$/i, '')).replace(/\|/g, ' ').trim();
+  const audioBytes = findEntryBytes(entries, general.url_musica);
+
+  let lastImageBytes = null;
+  const slides = rawSlides
+    .filter(s => {
+      const tipo = String(s.tipo || '').toUpperCase();
+      return tipo === 'LETRA' || tipo === 'CAPA' || s.letra || s.imagem;
+    })
+    .map((s, idx) => {
+      const ownImg = findEntryBytes(entries, s.imagem);
+      if (ownImg) lastImageBytes = ownImg;
+      const directTime = extractSlideTime(s, unitHint);
+      const mappedTime = s._num !== undefined ? syncMap[s._num] : undefined;
+      const startTime = directTime !== null ? directTime : (mappedTime !== undefined ? mappedTime : null);
+
+      return {
+        index: idx + 1,
+        tipo: String(s.tipo || 'SLIDE').toUpperCase(),
+        text: (s.letra || '').split('|').join('\n').trim(),
+        imageBytes: ownImg || lastImageBytes || null,
+        hasOwnImage: Boolean(ownImg),
+        startTime
+      };
+    });
+
+  const playableSlides = slides.filter(s => s.text || s.imageBytes);
+  const finalSlides = playableSlides.length ? playableSlides : slides;
+  const hasExplicitTiming = finalSlides.some(s => s.startTime !== null);
+
+  return { title, slides: finalSlides, audioBytes, hasExplicitTiming };
+}
+
+/* Busca tolerante: ignora acentos, pontuação, caracteres especiais e pequenas diferenças nas palavras. */
+function normalizeSearchText(value) {
+  return stripDiacriticsAndPunct(value);
+}
+
+/* ---------------- Search & Hymn List ---------------- */
+function getFilteredFiles() {
+  const rawQuery = $('search').value;
+  const q = normalizeSearchText(rawQuery);
+  const libraryFiles = activeLibrary === 'todos' ? [...files] : files.filter(f => (f._category || '2022') === activeLibrary);
+  if (!q) return libraryFiles;
+
+  // Suporta pesquisa por "587", "587A", "587 B", "hino 587", etc.
+  const strippedNumRaw = rawQuery
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/^\s*(?:hino|n[ºo°]?|num(?:ero)?)\s*/i, '')
+    .replace(/[^a-zA-Z0-9]/g, '')
+    .toUpperCase();
+  const codeQuery = normalizeHymnCode(strippedNumRaw);
+  if (codeQuery) {
+    return libraryFiles.filter(f => {
+      const num = getNumber(f);
+      if (num === codeQuery) return true;
+      // Quando pesquisar apenas "587", retorna tanto 587A quanto 587B (e quaisquer outros hinos com número 587)
+      if (/^\d+$/.test(codeQuery) && num.replace(/[A-Z]+$/, '') === codeQuery) return true;
+      return false;
+    });
+  }
+
+  const queryTerms = q.split(' ').filter(Boolean);
+  const scoredMatches = [];
+
+  for (const f of libraryFiles) {
+    const num = getNumber(f);
+    const officialTitle = num && f._category !== 'antigo' ? (OFFICIAL_HYMN_TITLES[num] || OFFICIAL_HYMN_TITLES[num.replace(/[A-Z]+$/, '')] || '') : '';
+    const titleStr = getTitle(f);
+    const baseFileName = String(f.name || '').replace(/\.[^.]+$/, '');
+    const haystack = normalizeSearchText(`${num} ${titleStr} ${baseFileName} ${officialTitle}`);
+    const hayTokens = haystack.split(' ').filter(Boolean);
+
+    // 1. Correspondência direta (substring normalizada)
+    if (haystack.includes(q)) {
+      scoredMatches.push({ file: f, score: 1.0 });
+      continue;
+    }
+
+    // 2. Correspondência por palavras com tolerância a pequenas variações de escrita/erros de digitação
+    let matchedTerms = 0;
+    for (const qt of queryTerms) {
+      if (haystack.includes(qt) || hayTokens.some(ht => tokensRoughlyMatch(qt, ht))) {
+        matchedTerms++;
+      }
+    }
+
+    const ratio = matchedTerms / queryTerms.length;
+    if (ratio >= 0.75) {
+      scoredMatches.push({ file: f, score: ratio });
+    }
+  }
+
+  scoredMatches.sort((a, b) => b.score - a.score);
+  return scoredMatches.map(item => item.file);
+}
+
+let renderToken = 0;
+
+function updateTabCounters() {
+  let c2022 = 0, cAntigo = 0;
+  for (const f of files) {
+    if ((f._category || '2022') === 'antigo') cAntigo++;
+    else c2022++;
+  }
+  const el2022 = $('tabCount2022');
+  const elAntigo = $('tabCountAntigo');
+  const elTodos = $('tabCountTodos');
+  if (el2022) el2022.textContent = c2022;
+  if (elAntigo) elAntigo.textContent = cAntigo;
+  if (elTodos) elTodos.textContent = files.length;
+}
+
+function createSongRowElement(f) {
+  const row = document.createElement('div');
+  row.className = 'song-row' + (selected === f ? ' active' : '');
+
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'song';
+  const num = getNumber(f);
+  const tabLabel = LIBRARY_NAMES[f._category || '2022'] || 'Hinário Adventista 2022';
+  b.innerHTML = `<span class="num">${num ? num.replace(/^(\d+)/, (_, d) => d.padStart(3, '0')) : '♫'}</span><span class="song-meta-wrap"><span class="song-name"></span><span class="song-type">${tabLabel}</span></span>`;
+  b.querySelector('.song-name').textContent = getTitle(f);
+  b.onclick = () => openFile(f, { project: true });
+
+  const playBtn = document.createElement('button');
+  playBtn.type = 'button';
+  playBtn.className = 'play-item-btn';
+  playBtn.title = `Reproduzir e projetar "${getTitle(f)}"`;
+  playBtn.setAttribute('aria-label', `Reproduzir ${getTitle(f)}`);
+  playBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`;
+  playBtn.onclick = e => {
+    e.stopPropagation();
+    openFile(f, { project: true });
+  };
+
+  const actions = document.createElement('div');
+  actions.className = 'song-actions song-menu-wrap';
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'edit-item-btn';
+  editBtn.textContent = '⋯';
+  editBtn.title = 'Opções do hino';
+  editBtn.setAttribute('aria-label', `Opções de ${getTitle(f)}`);
+  editBtn.onclick = e => {
+    e.stopPropagation();
+    openSongMenu(f, editBtn);
+  };
+  actions.appendChild(editBtn);
+  actions.appendChild(playBtn);
+  row.appendChild(b);
+  row.appendChild(actions);
+  return row;
+}
+
+function render() {
+  const token = ++renderToken;
+  const rawQuery = $('search').value;
+  $('clearSearch').classList.toggle('hidden', rawQuery.length === 0);
+
+  updateTabCounters();
+  const shown = getFilteredFiles();
+  $('count').textContent = `${shown.length} ${shown.length === 1 ? 'hino' : 'hinos'}`;
+  const listEl = $('list');
+  listEl.innerHTML = '';
+
+  if (!shown.length) {
+    listEl.innerHTML = '<div class="empty"><div class="big">⌕</div>Nenhum hino encontrado nesta aba.</div>';
+    return;
+  }
+
+  // Renderiza imediatamente os primeiros 90 itens (0ms percebido) e completa o restante no próximo frame sem travar a UI
+  const FIRST_BATCH = 90;
+  const frag = document.createDocumentFragment();
+  const initialLimit = Math.min(shown.length, FIRST_BATCH);
+  for (let i = 0; i < initialLimit; i++) {
+    frag.appendChild(createSongRowElement(shown[i]));
+  }
+  listEl.appendChild(frag);
+
+  if (shown.length > FIRST_BATCH) {
+    let idx = FIRST_BATCH;
+    const pump = () => {
+      if (token !== renderToken) return;
+      const batchFrag = document.createDocumentFragment();
+      const end = Math.min(shown.length, idx + 180);
+      for (; idx < end; idx++) {
+        batchFrag.appendChild(createSongRowElement(shown[idx]));
+      }
+      listEl.appendChild(batchFrag);
+      if (idx < shown.length) requestAnimationFrame(pump);
+    };
+    requestAnimationFrame(pump);
+  }
+}
+
+/* ---------------- Projection & Live Miniature Sync ---------------- */
+function formatTime(sec) {
+  if (sec === null || sec === undefined || Number.isNaN(sec)) return '';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function updateProjectedDisplay() {
+  if (!isProjecting || !currentSlideList.length) return;
+  const slide = currentSlideList[currentSlideIndex];
+
+  // 1. Update external second-monitor window if open
+  if (projectorWin && !projectorWin.closed) {
+    try {
+      const pStage = projectorWin.document.getElementById('pStage');
+      const pBg = projectorWin.document.getElementById('pBg');
+      const pText = projectorWin.document.getElementById('pText');
+      if (pStage && pText) {
+        if (slide.imageBytes && pBg) {
+          const url = getProjSlideImageUrl(projectorWin, slide.imageBytes);
+          if (pBg.src !== url) pBg.src = url;
+          pBg.classList.remove('hidden');
+          pStage.classList.add('has-bg');
+        } else if (pBg) {
+          pBg.removeAttribute('src');
+          pBg.classList.add('hidden');
+          pStage.classList.remove('has-bg');
+        }
+        pText.textContent = slide.text || '';
+      }
+      return;
+    } catch (err) {
+      console.warn('Falha ao atualizar janela de projeção:', err);
+    }
+  }
+
+  // 2. Fallback: single-screen full-bleed overlay (no black bars, no buttons)
+  const modal = $('pptModal');
+  const stage = $('pptStage');
+  const bgImg = $('pptBgImg');
+  const textEl = $('pptText');
+
+  if (!modal.classList.contains('hidden')) {
+    if (slide.imageBytes) {
+      const url = getMainSlideImageUrl(slide.imageBytes);
+      if (bgImg.src !== url) bgImg.src = url;
+      bgImg.classList.remove('hidden');
+      stage.classList.add('has-bg');
+    } else {
+      bgImg.removeAttribute('src');
+      bgImg.classList.add('hidden');
+      stage.classList.remove('has-bg');
+    }
+    textEl.textContent = slide.text || '';
+  }
+}
+
+function startProjection() {
+  if (!currentSlideList.length) return;
+  isProjecting = true;
+
+  const extWin = ensureProjectorWindow();
+  if (extWin) {
+    $('pptModal').classList.add('hidden');
+    updateProjectedDisplay();
+    try { window.focus(); } catch {}
+    return;
+  }
+
+  const modal = $('pptModal');
+  modal.classList.remove('hidden');
+  updateProjectedDisplay();
+  if (!document.fullscreenElement && modal.requestFullscreen) {
+    modal.requestFullscreen().catch(() => {});
+  }
+}
+
+function closeActiveHymn() {
+  isProjecting = false;
+
+  // Immediately stop and unload audio so playback halts on the very first ESC press
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+      activeAudioEl.removeAttribute('src');
+      activeAudioEl.load();
+    } catch {}
+    activeAudioEl = null;
+  }
+
+  // Also pause/stop any stray audio/video elements in the DOM
+  document.querySelectorAll('audio, video').forEach(media => {
+    try {
+      media.pause();
+      media.currentTime = 0;
+    } catch {}
+  });
+
+  // Close external monitor window immediately
+  if (projectorWin && !projectorWin.closed) {
+    try {
+      projectorWin.close();
+    } catch {}
+  }
+  projectorWin = null;
+
+  // Close single-screen overlay immediately
+  const modal = $('pptModal');
+  if (modal && !modal.classList.contains('hidden')) {
+    modal.classList.add('hidden');
+    const bgImg = $('pptBgImg');
+    if (bgImg && bgImg.dataset.url) {
+      URL.revokeObjectURL(bgImg.dataset.url);
+      bgImg.dataset.url = '';
+    }
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  selected = null;
+  currentSlideIndex = 0;
+  currentSlideList = [];
+  revokeActiveUrls();
+
+  renderHistory();
+  $('viewer').innerHTML = '<div class="placeholder"><div><div class="big">♪</div><strong>Hino encerrado</strong><p>Digite o número ou nome de outro hino e aperte <strong>Enter</strong> para projetar.</p></div></div>';
+  render();
+  $('search').focus();
+}
+
+function computeEffectiveTimings(slides, duration) {
+  const n = slides.length;
+  if (!n) return [];
+  const times = slides.map(s => s.startTime);
+
+  if (times.every(t => t === null)) {
+    const totalDur = (duration && Number.isFinite(duration) && duration > 0) ? duration : n * 8;
+    const intro = Math.min(4.5, totalDur * 0.06);
+    const usable = Math.max(1, totalDur - intro);
+    return slides.map((_, i) => (i === 0 ? 0 : intro + (usable * i) / n));
+  }
+
+  const result = [...times];
+  if (result[0] === null) result[0] = 0;
+
+  let i = 0;
+  while (i < n) {
+    if (result[i] !== null) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j < n && result[j] === null) j++;
+    const prevT = result[i - 1];
+    const nextT = j < n ? result[j] : (duration && Number.isFinite(duration) ? duration : prevT + (j - i) * 6);
+    const step = (nextT - prevT) / (j - i + 1);
+    for (let k = i; k < j; k++) {
+      result[k] = prevT + step * (k - i + 1);
+    }
+    i = j;
+  }
+  return result;
+}
+
+function seekAudioToSlide(targetIdx) {
+  if (!activeAudioEl || !currentSlideList.length) return;
+  const applySeek = () => {
+    const timings = computeEffectiveTimings(currentSlideList, activeAudioEl.duration);
+    const cue = timings[targetIdx];
+    if (cue !== null && cue !== undefined && Number.isFinite(cue)) {
+      // Lock auto-sync briefly so timeupdate doesn't jump back before the browser finishes seeking
+      manualSeekLockUntil = performance.now() + 450;
+      const maxTime = Number.isFinite(activeAudioEl.duration) ? Math.max(0, activeAudioEl.duration - 0.1) : cue;
+      activeAudioEl.currentTime = Math.min(maxTime, Math.max(0, cue));
+      if (activeAudioEl.paused) {
+        activeAudioEl.play().catch(() => {});
+      }
+    }
+  };
+
+  if (activeAudioEl.readyState >= 1) {
+    applySeek();
+  } else {
+    activeAudioEl.addEventListener('loadedmetadata', applySeek, { once: true });
+  }
+}
+
+function goToSlide(idx, opts = {}) {
+  if (!currentSlideList.length) return;
+  const target = Math.max(0, Math.min(idx, currentSlideList.length - 1));
+  const slide = currentSlideList[target];
+  currentSlideIndex = target;
+
+  // Update right-side miniature on main screen
+  const stage = $('miniStage');
+  const bgImg = $('miniBgImg');
+  const textEl = $('miniText');
+  const indEl = $('slideIndicator');
+  const prevBtn = $('prevSlideBtn');
+  const nextBtn = $('nextSlideBtn');
+
+  if (stage && textEl && indEl) {
+    if (slide.imageBytes && bgImg) {
+      const url = getMainSlideImageUrl(slide.imageBytes);
+      if (bgImg.src !== url) bgImg.src = url;
+      bgImg.classList.remove('hidden');
+      stage.classList.add('has-bg');
+    } else if (bgImg) {
+      bgImg.removeAttribute('src');
+      bgImg.classList.add('hidden');
+      stage.classList.remove('has-bg');
+    }
+
+    textEl.textContent = slide.text || (slide.imageBytes ? '' : 'Slide sem texto');
+    const timeTag = slide.startTime !== null ? ` · ${formatTime(slide.startTime)}` : '';
+    indEl.textContent = `Slide ${currentSlideIndex + 1} de ${currentSlideList.length}${timeTag}`;
+    if (prevBtn) prevBtn.disabled = currentSlideIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentSlideIndex >= currentSlideList.length - 1;
+
+    document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === currentSlideIndex);
+    });
+  }
+
+  // Forward or backward manual slide change moves the music to match the lyric on screen
+  if (opts.seekAudio) {
+    seekAudioToSlide(target);
+  }
+
+  // Mirror immediately to the projected screen
+  updateProjectedDisplay();
+}
+
+function syncSlideToAudio(audioEl) {
+  if (!autoSyncEnabled || !currentSlideList.length || !audioEl) return;
+  if (performance.now() < manualSeekLockUntil) return;
+
+  const now = audioEl.currentTime || 0;
+  const timings = computeEffectiveTimings(currentSlideList, audioEl.duration);
+
+  // Louvor JA alignment: anticipatory leadTimeSec shows the lyric slightly before singing
+  let targetIdx = 0;
+  for (let i = 0; i < timings.length; i++) {
+    if (timings[i] !== null && (now + leadTimeSec) >= timings[i]) {
+      targetIdx = i;
+    }
+  }
+  if (targetIdx !== currentSlideIndex) {
+    goToSlide(targetIdx, { seekAudio: false });
+  }
+}
+
+function savePlaybackHistory() {
+  try { localStorage.setItem(PLAYBACK_HISTORY_KEY, JSON.stringify(playbackHistory)); } catch (err) {
+    console.warn('Não foi possível salvar o histórico:', err);
+  }
+}
+
+function loadPlaybackHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLAYBACK_HISTORY_KEY) || '[]');
+    playbackHistory = Array.isArray(saved) ? saved.filter(item => item && typeof item === 'object') : [];
+  } catch {
+    playbackHistory = [];
+  }
+}
+
+function addToPlaybackHistory(file) {
+  if (!file) return;
+  const key = file._diskPath || file._relativePath || file.name;
+  playbackHistory = playbackHistory.filter(item => item.key !== key);
+  playbackHistory.unshift({
+    key,
+    name: file.name || '',
+    title: getTitle(file),
+    number: getNumber(file) || '',
+    category: file._category || '2022',
+    playedAt: Date.now()
+  });
+  playbackHistory = playbackHistory.slice(0, 40);
+  savePlaybackHistory();
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = $('historyList');
+  const count = $('kind');
+  if (!list || !count) return;
+  count.textContent = `${playbackHistory.length} reproduzido${playbackHistory.length === 1 ? '' : 's'}`;
+  list.innerHTML = '';
+  if (!playbackHistory.length) {
+    list.innerHTML = '<div class="empty"><div class="big">🕒</div><strong>Nenhum hino reproduzido</strong><br>Os hinos abertos aparecerão aqui com opção para reproduzir ao lado.</div>';
+    return;
+  }
+  for (const item of playbackHistory) {
+    const row = document.createElement('div');
+    row.className = 'song-row';
+    const info = document.createElement('button');
+    info.type = 'button';
+    info.className = 'song';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = item.number ? String(item.number).replace(/^(\d+)/, (_, d) => d.padStart(3, '0')) : '♫';
+    const meta = document.createElement('span');
+    meta.className = 'song-meta-wrap';
+    const name = document.createElement('span');
+    name.className = 'song-name';
+    name.textContent = item.title || item.name || 'Hino';
+    const type = document.createElement('span');
+    type.className = 'song-type';
+    type.textContent = LIBRARY_NAMES[item.category] || 'Histórico';
+    meta.append(name, type);
+    info.append(num, meta);
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'play-item-btn';
+    play.title = 'Localizar e abrir este hino';
+    play.setAttribute('aria-label', `Abrir ${item.title || item.name || 'hino'}`);
+    play.textContent = '▶';
+    play.onclick = event => {
+      event.stopPropagation();
+      const match = files.find(f => (f._diskPath || f._relativePath || f.name) === item.key)
+        || files.find(f => f.name === item.name && (f._category || '2022') === (item.category || '2022'));
+      if (match) openFile(match, { project: true });
+      else $('folderInfo').textContent = 'Este hino não está carregado no momento. Carregue novamente a pasta correspondente.';
+    };
+    info.onclick = () => play.click();
+    row.append(info, play);
+    list.appendChild(row);
+  }
+}
+
+loadPlaybackHistory();
+
+async function openFile(f, opts = {}) {
+  const shouldProject = opts.project !== false;
+  addToPlaybackHistory(f);
+  let externalLaunchResult = null;
+
+  // No Windows, os arquivos .slja continuam sendo abertos no Louvor JA.
+  // A interface também carrega os slides localmente para permitir a projeção neste aplicativo.
+  if (window.electronAPI && typeof window.electronAPI.openInLouvorJA === 'function' && /\.slja$/i.test(f.name)) {
+    const filePath = f._diskPath || (window.electronAPI.getPathForFile ? window.electronAPI.getPathForFile(f) : (f.path || ''));
+    try {
+      if (filePath) {
+        externalLaunchResult = await window.electronAPI.openInLouvorJA({ filePath, name: f.name });
+      } else if (typeof f.arrayBuffer === 'function') {
+        const buf = await f.arrayBuffer();
+        externalLaunchResult = await window.electronAPI.openInLouvorJA({ bytes: new Uint8Array(buf), name: f.name });
+      } else {
+        externalLaunchResult = { ok: false, error: 'Caminho do arquivo não encontrado. Clique em "Atualizar lista".' };
+      }
+    } catch (err) {
+      externalLaunchResult = { ok: false, error: err?.message || String(err) };
+    }
+  }
+
+  selected = f;
+  currentSlideIndex = 0;
+  currentSlideList = [];
+  manualSeekLockUntil = 0;
+
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    } catch {}
+    activeAudioEl = null;
+  }
+  revokeActiveUrls();
+
+  const v = $('viewer');
+  v.innerHTML = '';
+
+  if (/\.slja$/i.test(f.name) && !f._slja && !f._sljaError) {
+    $('kind').textContent = 'Carregando...';
+    v.innerHTML = '<div class="placeholder"><div><div class="big">♪</div><strong>Abrindo hino...</strong></div></div>';
+    try {
+      f._slja = await parseSlja(f);
+    } catch (err) {
+      console.warn('Falha ao ler ' + f.name, err);
+      f._sljaError = err?.message || 'Erro desconhecido';
+    }
+    v.innerHTML = '';
+  }
+
+  $('kind').textContent = externalLaunchResult?.ok ? 'Enviado ao Louvor JA' : typeName(f);
+
+  const title = document.createElement('h3');
+  title.textContent = getTitle(f);
+  v.appendChild(title);
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const num = getNumber(f);
+  meta.innerHTML = `<span>${(num ? `Hino nº ${num} · ` : '') + typeName(f)}</span>` +
+    (shouldProject ? `<span class="live-badge"><span class="live-dot"></span>PROJETANDO AO VIVO (ESC fecha)</span>` : '');
+  v.appendChild(meta);
+
+  if (externalLaunchResult) {
+    const launchNotice = document.createElement('div');
+    launchNotice.className = 'notice';
+    if (externalLaunchResult.ok) {
+      launchNotice.style.cssText = 'background:#e7f3ed;border-color:#b7dec9;color:#176b4b;font-weight:600';
+      launchNotice.textContent = 'Hino enviado ao Louvor JA. A projeção local será aberta automaticamente; a sincronização com o áudio interno do Louvor JA depende de uma integração que o programa não disponibiliza ao Hinário.';
+    } else {
+      launchNotice.textContent = `Não foi possível abrir no Louvor JA: ${externalLaunchResult.error || 'verifique se o programa está instalado.'}`;
+    }
+    v.appendChild(launchNotice);
+  }
+
+  if (f._sljaError) {
+    const notice = document.createElement('div');
+    notice.className = 'notice';
+    notice.textContent = `Não foi possível ler os slides deste arquivo .slja (${f._sljaError}).`;
+    v.appendChild(notice);
+  }
+
+  if (f._slja) {
+    const d = f._slja;
+    let audioEl = null;
+
+    if (d.audioBytes) {
+      audioEl = document.createElement('audio');
+      audioEl.controls = true;
+      audioEl.src = trackUrl(new Blob([d.audioBytes], { type: 'audio/mpeg' }));
+      audioEl.style.cssText = 'width:100%;margin:0 0 14px';
+      v.appendChild(audioEl);
+      activeAudioEl = audioEl;
+      audioEl.addEventListener('error', () => {
+        const code = audioEl.error?.code;
+        const detail = audioEl.error?.message || 'Formato ou arquivo de áudio não reconhecido pelo mecanismo de reprodução.';
+        let note = $('audioPlaybackError');
+        if (!note) { note = document.createElement('div'); note.id = 'audioPlaybackError'; note.className = 'notice'; audioEl.insertAdjacentElement('afterend', note); }
+        note.textContent = `Falha ao reproduzir o áudio${code ? ` (código ${code})` : ''}: ${detail}`;
+      });
+    }
+
+    currentSlideList = d.slides || [];
+    if (currentSlideList.length) {
+      const box = document.createElement('div');
+      box.className = 'mini-box';
+      const syncLabel = d.hasExplicitTiming ? 'Auto: Sincronizado' : 'Auto: Estimado';
+      box.innerHTML = `
+        <div class="mini-label">
+          <span>Miniatura da Projeção</span>
+          <span class="slide-indicator" id="slideIndicator"></span>
+        </div>
+        <div class="mini-stage" id="miniStage">
+          <img id="miniBgImg" class="hidden" alt="Miniatura do slide">
+          <div class="mini-overlay"><p class="mini-text" id="miniText"></p></div>
+        </div>
+        <div class="mini-controls">
+          <div class="mini-nav">
+            <button class="slide-btn" id="prevSlideBtn" type="button">← Anterior</button>
+            <button class="slide-btn" id="nextSlideBtn" type="button">Próximo →</button>
+            ${audioEl ? `<button class="sync-toggle ${autoSyncEnabled ? 'active' : ''}" id="syncToggleBtn" type="button" title="Ativar ou desativar troca automática"><span class="sync-dot"></span><span>${syncLabel}</span></button>` : ''}
+            ${audioEl ? `<label class="lead-control" title="Antecipação da letra antes de cantar (padrão Louvor JA)">Antecipar:
+              <select id="leadSelect">
+                <option value="0">0.0s</option>
+                <option value="0.5">0.5s</option>
+                <option value="0.85" selected>0.85s</option>
+                <option value="1.2">1.2s</option>
+                <option value="1.6">1.6s</option>
+              </select>
+            </label>` : ''}
+          </div>
+          <button class="stop-btn" id="closeHymnBtn" type="button" title="Fechar projeção e parar hino (ESC)">✕ Fechar (ESC)</button>
+        </div>
+        <div class="slide-thumbs" id="slideThumbs"></div>
+      `;
+      v.appendChild(box);
+
+      const thumbs = $('slideThumbs');
+      currentSlideList.forEach((s, i) => {
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.className = 'thumb-btn' + (i === 0 ? ' active' : '');
+        tb.textContent = `${i + 1}`;
+        tb.title = s.startTime !== null ? `Slide ${i + 1} (${formatTime(s.startTime)})` : `Ir para o slide ${i + 1}`;
+        tb.onclick = () => goToSlide(i, { seekAudio: true });
+        thumbs.appendChild(tb);
+      });
+
+      $('prevSlideBtn').onclick = () => goToSlide(currentSlideIndex - 1, { seekAudio: true });
+      $('nextSlideBtn').onclick = () => goToSlide(currentSlideIndex + 1, { seekAudio: true });
+      $('closeHymnBtn').onclick = closeActiveHymn;
+
+      const leadSel = $('leadSelect');
+      if (leadSel) {
+        leadSel.value = String(leadTimeSec);
+        leadSel.onchange = () => {
+          leadTimeSec = Number(leadSel.value) || 0;
+          if (audioEl && autoSyncEnabled) syncSlideToAudio(audioEl);
+        };
+      }
+
+      const syncBtn = $('syncToggleBtn');
+      if (syncBtn) {
+        syncBtn.onclick = () => {
+          autoSyncEnabled = !autoSyncEnabled;
+          syncBtn.classList.toggle('active', autoSyncEnabled);
+          if (autoSyncEnabled && audioEl) {
+            syncSlideToAudio(audioEl);
+          }
+        };
+      }
+
+      if (audioEl) {
+        audioEl.addEventListener('timeupdate', () => syncSlideToAudio(audioEl));
+        audioEl.addEventListener('seeked', () => syncSlideToAudio(audioEl));
+        audioEl.addEventListener('ended', () => {
+          if (autoSyncEnabled) goToSlide(0, { seekAudio: false });
+        });
+      }
+
+      goToSlide(0, { seekAudio: false });
+
+      if (shouldProject) {
+        startProjection();
+        if (audioEl && !externalLaunchResult?.ok) {
+          audioEl.play().catch(() => {});
+        }
+      }
+    } else {
+      const p = document.createElement('p');
+      p.textContent = 'Nenhum slide encontrado neste pacote.';
+      v.appendChild(p);
+    }
+  } else {
+    const url = trackUrl(f);
+    const ext = f.name.split('.').pop().toLowerCase();
+
+    if (['mp3', 'wav', 'ogg', 'm4a'].includes(ext)) {
+      const a = document.createElement('audio');
+      a.controls = true;
+      a.src = url;
+      a.style.width = '100%';
+      v.appendChild(a);
+      activeAudioEl = a;
+      if (shouldProject) a.play().catch(() => {});
+    } else if (ext === 'mp4') {
+      const a = document.createElement('video');
+      a.controls = true;
+      a.src = url;
+      a.className = 'preview';
+      v.appendChild(a);
+      if (shouldProject) {
+        a.play().catch(() => {});
+        if (a.requestFullscreen) a.requestFullscreen().catch(() => {});
+      }
+    } else if (ext === 'pdf') {
+      const a = document.createElement('iframe');
+      a.src = url;
+      a.className = 'preview';
+      v.appendChild(a);
+    } else if (['txt', 'md'].includes(ext)) {
+      const pre = document.createElement('div');
+      pre.className = 'text-preview';
+      pre.textContent = await f.text();
+      v.appendChild(pre);
+    } else if (['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = getTitle(f);
+      img.style.cssText = 'max-width:100%;max-height:480px;display:block;margin:auto;border-radius:10px';
+      v.appendChild(img);
+    }
+  }
+
+  render();
+}
+
+/* ---------------- Global Keyboard Shortcuts ---------------- */
+// Capture phase ensures a single ESC press ALWAYS stops audio & closes projection immediately,
+// even when focus is inside the <audio> player or <input type="search">
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!$('appDialogBackdrop')?.classList.contains('hidden')) return;
+    if (isProjecting || selected || activeAudioEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeActiveHymn();
+    }
+    return;
+  }
+
+  if (!currentSlideList.length) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+    e.preventDefault();
+    goToSlide(currentSlideIndex + 1, { seekAudio: true });
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    goToSlide(currentSlideIndex - 1, { seekAudio: true });
+  }
+}, true);
+
+// Also close projection if user exits native fullscreen via browser ESC
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && isProjecting && (!projectorWin || projectorWin.closed)) {
+    closeActiveHymn();
+  }
+});
+
+/* ---------------- Folder Loading & Search Events ---------------- */
+function sortFilesArray() {
+  files.sort((a, b) => {
+    const ca = getNumber(a);
+    const cb = getNumber(b);
+    const na = ca ? Number(ca.replace(/[A-Z]+$/, '')) : 99999;
+    const nb = cb ? Number(cb.replace(/[A-Z]+$/, '')) : 99999;
+    if (na !== nb) return na - nb;
+    const sa = ca.replace(/^\d+/, '');
+    const sb = cb.replace(/^\d+/, '');
+    if (sa !== sb) return sa.localeCompare(sb, 'pt-BR');
+    return getTitle(a).localeCompare(getTitle(b), 'pt-BR');
+  });
+}
+
+async function loadFiles(fileList, label, options = {}) {
+  closeActiveHymn();
+  const incoming = Array.from(fileList).filter(f => supported.test(f.name));
+  const category = options.category || pendingLibrary || (activeLibrary === 'todos' ? '2022' : activeLibrary);
+  for (const f of incoming) {
+    f._category = f._category || category;
+    delete f._cachedNumber;
+  }
+  if (options.restoreEdits !== false && options.persist !== false) {
+    // Falha ao ler edições antigas não pode impedir a importação dos arquivos.
+    try { await applySavedManualEdits(incoming); }
+    catch (err) { console.warn('Não foi possível reaplicar edições anteriores:', err); }
+  }
+
+  if (options.replaceCategory) {
+    files = files.filter(f => (f._category || '2022') !== category);
+  }
+
+  const keys = new Set(files.map(f => `${f._category || '2022'}::${(f._diskPath || f._relativePath || f.name).toLowerCase()}`));
+  for (const f of incoming) {
+    const key = `${f._category || '2022'}::${(f._diskPath || f._relativePath || f.name).toLowerCase()}`;
+    if (!keys.has(key)) {
+      getNumber(f); // pré-calcula e guarda em cache
+      files.push(f);
+      keys.add(key);
+    }
+  }
+  selected = null;
+  sortFilesArray();
+
+  // Renderiza imediatamente na tela antes de gravar em disco/IndexedDB
+  $('folderInfo').textContent = `${LIBRARY_NAMES[category]}: ${incoming.length} hinos carregados · ${files.length} no total`;
+  $('viewer').innerHTML = '<div class="placeholder"><div><div class="big">♪</div><strong>Selecione um hino</strong><p>Clique no botão <strong>▶</strong> ao lado de um hino ou digite o número e aperte <strong>Enter</strong>.</p></div></div>';
+  render();
+
+  if (options.persist !== false) {
+    saveLibraryToDB(files, 'biblioteca').catch(err => {
+      console.error('Falha ao salvar a biblioteca:', err);
+    });
+  }
+}
+
+function getFolderStorageKey(cat) {
+  return cat === 'antigo' ? 'hinario_folder_path_antigo' : 'hinario_folder_path_2022';
+}
+
+function getSavedFolderForCategory(cat) {
+  const specific = localStorage.getItem(getFolderStorageKey(cat));
+  if (specific) return specific;
+  if (cat === '2022') return localStorage.getItem('hinario_last_folder_path') || '';
+  return '';
+}
+
+function setSavedFolderForCategory(cat, folderPath) {
+  if (!folderPath) return;
+  localStorage.setItem(getFolderStorageKey(cat), folderPath);
+  if (cat === '2022') localStorage.setItem('hinario_last_folder_path', folderPath);
+}
+
+async function refreshHymnList(explicitCategory) {
+  let targetCat = typeof explicitCategory === 'string' && explicitCategory ? explicitCategory : activeLibrary;
+  if (targetCat === 'todos') {
+    targetCat = await chooseTargetLibrary();
+    if (!targetCat) return;
+  }
+
+  const btn = $('refreshListBtn');
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = '↻ Atualizando...';
+  $('folderInfo').textContent = `Atualizando ${LIBRARY_NAMES[targetCat]}...`;
+  try {
+    if (window.electronAPI?.selectAndScanFolder) {
+      const savedFolder = getSavedFolderForCategory(targetCat);
+      if (!savedFolder) {
+        $('folderInfo').textContent = `Nenhuma pasta cadastrada para ${LIBRARY_NAMES[targetCat]}. Use os três pontinhos e escolha Carregar pasta primeiro.`;
+        return;
+      }
+      const scanRes = await window.electronAPI.selectAndScanFolder(savedFolder);
+      if (scanRes?.invalidPath) {
+        $('folderInfo').textContent = `A pasta cadastrada para ${LIBRARY_NAMES[targetCat]} não foi encontrada. Use Carregar pasta para selecionar novamente.`;
+        return;
+      }
+      if (scanRes && !scanRes.canceled && Array.isArray(scanRes.files)) {
+        if (!scanRes.files.length) {
+          $('folderInfo').textContent = `Nenhum arquivo compatível foi encontrado na pasta cadastrada de ${LIBRARY_NAMES[targetCat]}. A lista atual foi preservada.`;
+          return;
+        }
+        setSavedFolderForCategory(targetCat, scanRes.folderPath || '');
+        const scanned = scanRes.files.map(item => ({
+          name: item.name,
+          type: '',
+          lastModified: item.lastModified || Date.now(),
+          _isVirtualRef: true,
+          _diskPath: item.diskPath,
+          _relativePath: item.relativePath,
+          _category: targetCat
+        }));
+        await loadFiles(scanned, scanRes.folderName || 'pasta selecionada', {
+          category: targetCat,
+          replaceCategory: true
+        });
+        $('folderInfo').textContent = `${LIBRARY_NAMES[targetCat]}: ${scanned.length} hinos atualizados conforme a pasta.`;
+        return;
+      }
+      $('folderInfo').textContent = `Exibindo ${LIBRARY_NAMES[targetCat]}.`;
+      return;
+    }
+    if ('showDirectoryPicker' in window) {
+      pendingLibrary = targetCat;
+      let handle = await getSavedDirectoryHandle();
+      let permission = handle ? await handle.queryPermission({ mode: 'read' }) : 'prompt';
+      if (!handle || permission !== 'granted') {
+        if (handle && permission === 'prompt') {
+          permission = await handle.requestPermission({ mode: 'read' });
+        }
+        if (!handle || permission !== 'granted') {
+          handle = await window.showDirectoryPicker({ mode: 'read' });
+        }
+      }
+      await saveDirectoryHandle(handle);
+      const scanned = await scanDirectoryHandle(handle);
+      for (const f of scanned) f._category = targetCat;
+      await loadFiles(scanned, handle.name || 'pasta selecionada', {
+        category: targetCat,
+        replaceCategory: true
+      });
+      $('folderInfo').textContent = `${LIBRARY_NAMES[targetCat]}: ${scanned.length} hinos atualizados.`;
+    } else {
+      pendingLibrary = targetCat;
+      $('folderInfo').textContent = 'O seletor de pastas está disponível somente no aplicativo instalado.';
+    }
+  } catch (err) {
+    if (err?.name !== 'AbortError') {
+      console.error('Falha ao atualizar a aba:', err);
+      $('folderInfo').textContent = 'Atualização não concluída. Tente novamente.';
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+
+async function clearLibraryTab(targetCat) {
+  const confirmed = await showAppDialog({
+    title: 'Limpar aba',
+    desc: 'Tem certeza que deseja deletar todos os hinos da aba?',
+    inputMode: false,
+    confirmText: 'Deletar todos',
+    danger: true
+  });
+  if (!confirmed) return;
+
+  if (selected && (selected._category || '2022') === targetCat) {
+    closeActiveHymn();
+    selected = null;
+  }
+
+  files = files.filter(f => (f._category || '2022') !== targetCat);
+  render();
+  $('folderInfo').textContent = `Todos os hinos da aba ${LIBRARY_NAMES[targetCat]} foram removidos. Clique em "Atualizar" para restaurá-los da pasta.`;
+
+  try {
+    await saveLibraryToDB(files, 'biblioteca');
+  } catch (err) {
+    console.error('Falha ao salvar após limpar aba:', err);
+  }
+}
+
+$('refreshListBtn').addEventListener('click', () => refreshHymnList());
+
+$('clearSearch').addEventListener('click', () => {
+  $('search').value = '';
+  render();
+  $('search').focus();
+});
+
+$('search').addEventListener('input', render);
+$('search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    render();
+    const matches = getFilteredFiles();
+    if (matches.length) {
+      $('search').blur();
+      openFile(matches[0], { project: true });
+    }
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  if (projectorWin && !projectorWin.closed) {
+    try { projectorWin.close(); } catch {}
+  }
+});
+
+populateScreenSelect([]);
+ // A biblioteca é local ao navegador/computador. Em outro computador ou
+ // perfil de navegador, o IndexedDB estará vazio e o usuário selecionará
+ // novamente a pasta, reconstruindo a lista e a numeração CPB.
+let activeSongPopover = null;
+
+function closeSongPopover() {
+  if (activeSongPopover) {
+    activeSongPopover.remove();
+    activeSongPopover = null;
+  }
+}
+
+function closeAddPopover() {
+  const pop = $('addPopover');
+  const btn = $('addMenuBtn');
+  if (pop) pop.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function getCurrentLibraryLabel() {
+  const txt = $('folderInfo')?.textContent || '';
+  const m = txt.match(/^Pasta:\s*([^·]+)/);
+  return (m ? m[1] : 'biblioteca').trim() || 'biblioteca';
+}
+
+function sortHymnsList() {
+  files.sort((a, b) => {
+    const ca = getNumber(a);
+    const cb = getNumber(b);
+    const na = ca ? Number(ca.replace(/[A-Z]+$/, '')) : 99999;
+    const nb = cb ? Number(cb.replace(/[A-Z]+$/, '')) : 99999;
+    if (na !== nb) return na - nb;
+    const sa = ca.replace(/^\d+/, '');
+    const sb = cb.replace(/^\d+/, '');
+    if (sa !== sb) return sa.localeCompare(sb, 'pt-BR');
+    return getTitle(a).localeCompare(getTitle(b), 'pt-BR');
+  });
+}
+
+async function persistAndRefreshList(customMessage = '') {
+  sortHymnsList();
+  const label = getCurrentLibraryLabel();
+  try {
+    await saveLibraryToDB(files, label);
+  } catch (err) {
+    console.error('Falha ao salvar alterações na biblioteca:', err);
+  }
+  $('count').textContent = `${files.length} ${files.length === 1 ? 'hino' : 'hinos'}`;
+  if (customMessage) {
+    $('folderInfo').textContent = customMessage;
+  } else {
+    $('folderInfo').textContent = `Pasta: ${label} · ${files.length} hinos e arquivos compatíveis encontrados`;
+  }
+  render();
+}
+
+async function addSingleHymns(newHymns) {
+  const valid = (newHymns || []).filter(f => supported.test(f.name));
+  if (!valid.length) return;
+
+  for (const nf of valid) {
+    nf._category = nf._category || (activeLibrary === 'todos' ? '2022' : activeLibrary);
+    nf._relativePath = nf._relativePath || nf.webkitRelativePath || nf.name;
+    if (!nf._diskPath && window.electronAPI?.getPathForFile) {
+      try { nf._diskPath = window.electronAPI.getPathForFile(nf) || ''; } catch {}
+    } else if (!nf._diskPath && nf.path) {
+      nf._diskPath = nf.path;
+    }
+    // Se for arquivo .slja com File/arrayBuffer, tenta ler título interno para reconhecimento CPB
+    if (/\.slja$/i.test(nf.name) && !nf._slja && typeof nf.arrayBuffer === 'function') {
+      try {
+        nf._slja = await parseSlja(nf);
+      } catch {}
+    }
+    // Garante reconhecimento automático da numeração CPB no momento em que o hino é adicionado
+    if (!nf._manualNumber) {
+      const detectedNum = getNumber(nf);
+      if (detectedNum) nf._manualNumber = detectedNum;
+    }
+  }
+
+  // Evita duplicar se o mesmo caminho ou nome já existir
+  const existingKeys = new Set(files.map(item => `${item._category || '2022'}::${(item._diskPath || item._relativePath || item.name).toLowerCase()}`));
+  for (const nf of valid) {
+    const key = `${nf._category || '2022'}::${(nf._diskPath || nf._relativePath || nf.name).toLowerCase()}`;
+    if (!existingKeys.has(key)) {
+      files.push(nf);
+      existingKeys.add(key);
+    }
+  }
+
+  await persistAndRefreshList();
+  render();
+  $('search').focus();
+}
+
+function showAppDialog({ title, desc, inputMode = false, defaultValue = '', placeholder = '', confirmText = 'Salvar', danger = false, validate = null }) {
+  return new Promise(resolve => {
+    const backdrop = $('appDialogBackdrop');
+    const titleEl = $('appDialogTitle');
+    const descEl = $('appDialogDesc');
+    const inputEl = $('appDialogInput');
+    const errEl = $('appDialogError');
+    const cancelBtn = $('appDialogCancel');
+    const confirmBtn = $('appDialogConfirm');
+
+    titleEl.textContent = title;
+    descEl.textContent = desc;
+    errEl.textContent = '';
+    errEl.classList.add('hidden');
+
+    confirmBtn.textContent = confirmText;
+    confirmBtn.classList.toggle('danger', Boolean(danger));
+
+    if (inputMode) {
+      inputEl.classList.remove('hidden');
+      inputEl.value = defaultValue;
+      inputEl.placeholder = placeholder;
+    } else {
+      inputEl.classList.add('hidden');
+      inputEl.value = '';
+    }
+
+    const cleanup = result => {
+      backdrop.classList.add('hidden');
+      cancelBtn.onclick = null;
+      confirmBtn.onclick = null;
+      backdrop.onclick = null;
+      inputEl.onkeydown = null;
+      window.removeEventListener('keydown', onKeyDown, true);
+      resolve(result);
+    };
+
+    const submit = () => {
+      if (inputMode) {
+        const val = inputEl.value;
+        if (validate) {
+          const errorMsg = validate(val);
+          if (errorMsg) {
+            errEl.textContent = errorMsg;
+            errEl.classList.remove('hidden');
+            inputEl.focus();
+            return;
+          }
+        }
+        cleanup(val);
+      } else {
+        cleanup(true);
+      }
+    };
+
+    const onKeyDown = e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        cleanup(inputMode ? null : false);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        submit();
+      }
+    };
+
+    cancelBtn.onclick = e => {
+      e.stopPropagation();
+      cleanup(inputMode ? null : false);
+    };
+    confirmBtn.onclick = e => {
+      e.stopPropagation();
+      submit();
+    };
+    backdrop.onclick = e => {
+      if (e.target === backdrop) {
+        cleanup(inputMode ? null : false);
+      }
+    };
+    inputEl.onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submit();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown, true);
+    backdrop.classList.remove('hidden');
+
+    setTimeout(() => {
+      if (inputMode) {
+        inputEl.focus();
+        inputEl.select();
+      } else {
+        confirmBtn.focus();
+      }
+    }, 20);
+  });
+}
+
+function openSongMenu(f, anchorBtn) {
+  closeSongPopover();
+  const rect = anchorBtn.getBoundingClientRect();
+  const pop = document.createElement('div');
+  pop.className = 'song-popover';
+  pop.setAttribute('role', 'menu');
+
+  const btnNome = document.createElement('button');
+  btnNome.type = 'button';
+  btnNome.className = 'song-popover-item';
+  btnNome.textContent = '✏️ Editar nome do hino';
+  btnNome.onclick = async ev => {
+    ev.stopPropagation();
+    closeSongPopover();
+    const currentTitle = getTitle(f);
+    const newTitleRaw = await showAppDialog({
+      title: 'Editar nome do hino',
+      desc: 'Digite o novo nome do hino (ou deixe em branco para restaurar o nome original):',
+      inputMode: true,
+      defaultValue: currentTitle,
+      placeholder: 'Ex.: Santo, Santo, Santo!',
+      confirmText: 'Salvar'
+    });
+    if (newTitleRaw === null) return;
+    f._manualTitle = newTitleRaw.trim();
+    if (!f._manualNumber) {
+      const autoNum = getNumber(f);
+      if (autoNum) f._manualNumber = autoNum;
+    }
+    await persistAndRefreshList();
+    // Atualiza também no histórico caso este hino esteja lá
+    const key = f._diskPath || f._relativePath || f.name;
+    playbackHistory = playbackHistory.map(item =>
+      item.key === key ? { ...item, title: getTitle(f), number: getNumber(f) || item.number } : item
+    );
+    savePlaybackHistory();
+    renderHistory();
+  };
+
+  const btnNumero = document.createElement('button');
+  btnNumero.type = 'button';
+  btnNumero.className = 'song-popover-item';
+  btnNumero.textContent = '🔢 Editar número';
+  btnNumero.onclick = async ev => {
+    ev.stopPropagation();
+    closeSongPopover();
+    const currentNumber = getNumber(f);
+    const newNumberRaw = await showAppDialog({
+      title: 'Editar número do hino',
+      desc: 'Informe um número de 1 a 600 (ou deixe vazio para usar a numeração automática da CPB):',
+      inputMode: true,
+      defaultValue: currentNumber,
+      placeholder: 'Ex.: 15',
+      confirmText: 'Salvar',
+      validate: val => {
+        const trimmed = val.trim().toUpperCase();
+        if (!trimmed) return '';
+        const m = trimmed.match(/^0*(\d{1,3})([A-Z]?)$/);
+        if (!m) return 'Digite um número de 1 a 600 (ex.: 15 ou 587A).';
+        const n = Number(m[1]);
+        if (n < 1 || n > 600) return 'O número do hino deve estar entre 1 e 600.';
+        return '';
+      }
+    });
+    if (newNumberRaw === null) return;
+    const newNumber = newNumberRaw.trim();
+    f._manualNumber = newNumber ? normalizeHymnCode(newNumber) : '';
+    await persistAndRefreshList();
+    const key = f._diskPath || f._relativePath || f.name;
+    playbackHistory = playbackHistory.map(item =>
+      item.key === key ? { ...item, number: getNumber(f) || '' } : item
+    );
+    savePlaybackHistory();
+    renderHistory();
+  };
+
+  const btnExcluir = document.createElement('button');
+  btnExcluir.type = 'button';
+  btnExcluir.className = 'song-popover-item danger';
+  btnExcluir.textContent = '🗑️ Excluir';
+  btnExcluir.onclick = async ev => {
+    ev.stopPropagation();
+    closeSongPopover();
+    const hymnTitle = getTitle(f);
+    const confirmed = await showAppDialog({
+      title: 'Excluir hino do aplicativo?',
+      desc: `Tem certeza que deseja excluir "${hymnTitle}" da lista do aplicativo? (O arquivo original na pasta do computador não será apagado.)`,
+      inputMode: false,
+      confirmText: 'Sim, excluir',
+      danger: true
+    });
+    if (!confirmed) return;
+    if (selected === f) selected = null;
+    const key = f._diskPath || f._relativePath || f.name;
+    files = files.filter(item => item !== f);
+    playbackHistory = playbackHistory.filter(item => item.key !== key);
+    savePlaybackHistory();
+    renderHistory();
+    await persistAndRefreshList();
+  };
+
+  pop.appendChild(btnNome);
+  pop.appendChild(btnNumero);
+  pop.appendChild(btnExcluir);
+  document.body.appendChild(pop);
+
+  const popW = 196;
+  const left = Math.min(window.innerWidth - popW - 10, Math.max(10, rect.right - popW));
+  const top = Math.min(window.innerHeight - 135, rect.bottom + 4);
+  pop.style.left = `${left}px`;
+  pop.style.top = `${top}px`;
+  activeSongPopover = pop;
+}
+
+function closeAllTabPopovers() {
+  document.querySelectorAll('.tab-popover').forEach(p => p.classList.add('hidden'));
+}
+
+function setActiveLibrary(library) {
+  closeAllTabPopovers();
+  activeLibrary = library;
+  document.querySelectorAll('.library-tab-group').forEach(grp => {
+    grp.classList.toggle('active', grp.dataset.tabGroup === library);
+  });
+  document.querySelectorAll('.library-tab').forEach(btn => {
+    const active = btn.dataset.library === library;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  $('search').value = '';
+  $('folderInfo').textContent = library === 'todos' ? 'Exibindo os hinos das duas bibliotecas.' : `Exibindo somente ${LIBRARY_NAMES[library]}.`;
+  render();
+}
+document.querySelectorAll('.library-tab').forEach(btn => btn.addEventListener('click', () => setActiveLibrary(btn.dataset.library)));
+
+document.querySelectorAll('.tab-dots-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const lib = btn.dataset.tabMenu;
+    const popId = lib === 'antigo' ? 'tabPopoverAntigo' : 'tabPopover2022';
+    const pop = $(popId);
+    const wasHidden = pop.classList.contains('hidden');
+    closeAllTabPopovers();
+    closeSongPopover();
+    closeAddPopover();
+    closeSettingsPopover();
+    if (wasHidden) pop.classList.remove('hidden');
+  });
+});
+
+document.querySelectorAll('.tab-popover-item').forEach(item => {
+  item.addEventListener('click', async e => {
+    e.stopPropagation();
+    const action = item.dataset.tabAction;
+    const targetLib = item.dataset.targetLib;
+    closeAllTabPopovers();
+    if (action === 'load-folder') {
+      await addFolderToLibrary(targetLib);
+    } else if (action === 'load-hymn') {
+      await addHymnsToLibrary(targetLib);
+    } else if (action === 'refresh') {
+      await refreshHymnList(targetLib);
+    } else if (action === 'clear') {
+      await clearLibraryTab(targetLib);
+    }
+  });
+});
+
+document.addEventListener('click', () => closeAllTabPopovers());
+
+async function chooseTargetLibrary() {
+  if (activeLibrary !== 'todos') return activeLibrary;
+  const choice = await showAppDialog({ title: 'Escolher hinário', desc: 'Digite 2022 para Hinário Adventista 2022 ou antigo para Hinário antigo.', inputMode: true, placeholder: '2022 ou antigo', confirmText: 'Continuar', validate: value => ['2022','antigo'].includes(value.trim().toLowerCase()) ? '' : 'Digite 2022 ou antigo.' });
+  return choice ? choice.trim().toLowerCase() : '';
+}
+
+async function addFolderToLibrary(targetCat) {
+  if (!['2022', 'antigo'].includes(targetCat)) return;
+  pendingLibrary = targetCat;
+  if (!window.electronAPI?.selectAndScanFolder) {
+    $('folderInfo').textContent = 'O seletor nativo de pastas não está disponível nesta versão do aplicativo.';
+    return;
+  }
+  try {
+    const scanRes = await window.electronAPI.selectAndScanFolder('');
+    if (!scanRes || scanRes.canceled) return;
+    if (!Array.isArray(scanRes.files) || !scanRes.files.length) {
+      $('folderInfo').textContent = 'Nenhum arquivo compatível foi encontrado. São aceitos: .slja, .mp3, .mp4, .wav, .ogg, .m4a, .pdf, .txt, .md e imagens.';
+      console.warn('Pasta selecionada sem arquivos compatíveis:', scanRes.folderPath);
+      return;
+    }
+    setSavedFolderForCategory(targetCat, scanRes.folderPath || '');
+    const scanned = scanRes.files.map(item => ({
+      name: item.name, type: '', lastModified: item.lastModified || Date.now(),
+      _isVirtualRef: true, _diskPath: item.diskPath,
+      _relativePath: item.relativePath, _category: targetCat
+    }));
+    await loadFiles(scanned, scanRes.folderName || 'pasta selecionada', {
+      category: targetCat, replaceCategory: true
+    });
+    // Mostra imediatamente a biblioteca que recebeu a pasta, mesmo se outra aba estava aberta.
+    setActiveLibrary(targetCat);
+    $('folderInfo').textContent = `${LIBRARY_NAMES[targetCat]}: ${scanned.length} arquivos carregados da pasta ${scanRes.folderName || ''}${scanRes.skippedDirectories ? ` · ${scanRes.skippedDirectories} subpasta(s) sem acesso foram ignoradas` : ''}.`;
+  } catch (err) {
+    console.error('Erro ao carregar pasta:', err);
+    $('folderInfo').textContent = 'Não foi possível carregar a pasta selecionada.';
+  }
+}
+
+async function addHymnsToLibrary(targetCat) {
+  if (!['2022', 'antigo'].includes(targetCat)) return;
+  pendingLibrary = targetCat;
+  if (!window.electronAPI?.selectHymnFiles) {
+    $('folderInfo').textContent = 'O seletor nativo de arquivos não está disponível nesta versão do aplicativo.';
+    return;
+  }
+  try {
+    const result = await window.electronAPI.selectHymnFiles();
+    if (!result || result.canceled || !Array.isArray(result.files) || !result.files.length) return;
+    const selectedFiles = result.files.map(item => ({
+      name: item.name, type: '', lastModified: item.lastModified || Date.now(),
+      _isVirtualRef: true, _diskPath: item.diskPath,
+      _relativePath: item.relativePath || item.name, _category: targetCat
+    }));
+    await addSingleHymns(selectedFiles);
+    $('folderInfo').textContent = `${selectedFiles.length} arquivo(s) adicionado(s) ao ${LIBRARY_NAMES[targetCat]}.`;
+  } catch (err) {
+    console.error('Erro ao carregar hinos:', err);
+    $('folderInfo').textContent = 'Não foi possível carregar os arquivos selecionados.';
+  }
+}
+
+$('clearHistoryBtn')?.addEventListener('click', async () => {
+  if (!playbackHistory.length) return;
+  const confirmed = await showAppDialog({
+    title: 'Limpar histórico?',
+    desc: 'Deseja limpar toda a lista de hinos reproduzidos recentemente?',
+    inputMode: false,
+    confirmText: 'Limpar histórico',
+    danger: true
+  });
+  if (!confirmed) return;
+  playbackHistory = [];
+  savePlaybackHistory();
+  renderHistory();
+});
+
+renderHistory();
+restoreLibraryFromDB();
+detectMonitors(false);
+
+/* ---------------- Configurações & Modo Noite ---------------- */
+function applyNightMode(enabled) {
+  document.body.classList.toggle('night-mode', Boolean(enabled));
+  const badge = $('nightModeStatus');
+  if (badge) badge.textContent = enabled ? 'Ativado' : 'Desativado';
+  try {
+    localStorage.setItem('hinario_night_mode_v1', enabled ? '1' : '0');
+  } catch {}
+}
+
+function closeSettingsPopover() {
+  $('settingsPopover')?.classList.add('hidden');
+  $('settingsBtn')?.setAttribute('aria-expanded', 'false');
+}
+
+$('settingsBtn')?.addEventListener('click', e => {
+  e.stopPropagation();
+  closeAddPopover();
+  const pop = $('settingsPopover');
+  const opening = pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !opening);
+  $('settingsBtn').setAttribute('aria-expanded', opening ? 'true' : 'false');
+});
+
+$('settingsPopover')?.addEventListener('click', e => e.stopPropagation());
+
+$('toggleNightModeBtn')?.addEventListener('click', () => {
+  const isNight = !document.body.classList.contains('night-mode');
+  applyNightMode(isNight);
+});
+
+$('openDevToolsBtn')?.addEventListener('click', async () => {
+  closeSettingsPopover();
+  try {
+    await window.electronAPI?.openDevTools?.();
+  } catch (err) {
+    console.error('Não foi possível abrir o console de diagnóstico:', err);
+  }
+});
+
+document.addEventListener('click', () => {
+  closeSettingsPopover();
+});
+
+try {
+  if (localStorage.getItem('hinario_night_mode_v1') === '1') {
+    applyNightMode(true);
+  }
+} catch {}
+
+/* ---------------- Atualização Automática (GitHub Releases) ---------------- */
+(function initAutoUpdateUI() {
+  const checkBtn = $('checkUpdatesBtn');
+  const statusBox = $('updateStatusBox');
+  const statusText = $('updateStatusText');
+  const actionBtn = $('updateActionBtn');
+  const progressWrap = $('updateProgressWrap');
+  const progressBar = $('updateProgressBar');
+  const versionBadge = $('appVersionBadge');
+
+  const modalBackdrop = $('updateConfirmBackdrop');
+  const modalDesc = $('updateConfirmDesc');
+  const modalProgressWrap = $('updateModalProgressWrap');
+  const modalProgressBar = $('updateModalProgressBar');
+  const modalProgressText = $('updateModalProgressText');
+  const confirmActions = $('updateConfirmActions');
+  const installActions = $('updateInstallActions');
+  const btnYes = $('updateBtnYes');
+  const btnNo = $('updateBtnNo');
+  const btnInstall = $('updateBtnInstall');
+
+  let promptedVersion = null;
+
+  function formatAppVersionLabel(v) {
+    const clean = String(v || '').trim();
+    return clean || '0.1.8';
+  }
+
+  if (window.electronAPI?.getAppVersion && versionBadge) {
+    window.electronAPI.getAppVersion().then(v => {
+      if (v) versionBadge.textContent = formatAppVersionLabel(v);
+    }).catch(() => {});
+  }
+
+  checkBtn?.addEventListener('click', async () => {
+    if (!window.electronAPI?.checkForUpdates) return;
+    promptedVersion = null;
+    statusBox?.classList.remove('hidden');
+    actionBtn?.classList.add('hidden');
+    progressWrap?.classList.add('hidden');
+    if (statusText) statusText.textContent = 'Verificando novas versões...';
+    await window.electronAPI.checkForUpdates();
+  });
+
+  btnNo?.addEventListener('click', () => {
+    modalBackdrop?.classList.add('hidden');
+  });
+
+  btnYes?.addEventListener('click', async () => {
+    if (!window.electronAPI?.downloadUpdate) return;
+    confirmActions?.classList.add('hidden');
+    modalProgressWrap?.classList.remove('hidden');
+    if (modalProgressText) modalProgressText.textContent = 'Iniciando download...';
+    await window.electronAPI.downloadUpdate();
+  });
+
+  btnInstall?.addEventListener('click', () => {
+    window.electronAPI?.installUpdate?.();
+  });
+
+  if (window.electronAPI?.onUpdateStatus) {
+    window.electronAPI.onUpdateStatus(info => {
+      if (!statusBox || !statusText || !actionBtn) return;
+      if (info?.currentVersion && versionBadge) {
+        versionBadge.textContent = formatAppVersionLabel(info.currentVersion);
+      }
+
+      if (info.status === 'checking') {
+        statusBox.classList.remove('hidden');
+        actionBtn.classList.add('hidden');
+        progressWrap?.classList.add('hidden');
+        statusText.textContent = info.message || 'Verificando atualizações...';
+      } else if (info.status === 'available') {
+        const ver = info.version || '';
+        statusBox.classList.remove('hidden');
+        progressWrap?.classList.add('hidden');
+        statusText.textContent = `Nova versão ${ver} disponível.`;
+        actionBtn.textContent = `⬇ Baixar versão ${ver}`.trim();
+        actionBtn.classList.remove('hidden');
+        actionBtn.disabled = false;
+        actionBtn.onclick = () => {
+          modalBackdrop?.classList.remove('hidden');
+        };
+
+        if (promptedVersion !== ver && modalBackdrop) {
+          promptedVersion = ver;
+          if (modalDesc) {
+            modalDesc.textContent = `Uma nova atualização do Hinário Adventista Taquari${ver ? ` (v${ver})` : ''} está disponível. Deseja baixar e atualizar agora?`;
+          }
+          confirmActions?.classList.remove('hidden');
+          modalProgressWrap?.classList.add('hidden');
+          installActions?.classList.add('hidden');
+          modalBackdrop.classList.remove('hidden');
+        }
+      } else if (info.status === 'downloading') {
+        const pct = Math.max(0, Math.min(100, Number(info.percent || 0)));
+        statusBox.classList.remove('hidden');
+        actionBtn.classList.add('hidden');
+        progressWrap?.classList.remove('hidden');
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        statusText.textContent = `Baixando atualização: ${pct}%`;
+
+        if (modalProgressBar) modalProgressBar.style.width = `${pct}%`;
+        if (modalProgressText) modalProgressText.textContent = `Baixando atualização: ${pct}%`;
+      } else if (info.status === 'downloaded') {
+        statusBox.classList.remove('hidden');
+        progressWrap?.classList.add('hidden');
+        statusText.textContent = info.message || 'Atualização baixada e pronta para instalar.';
+        actionBtn.textContent = '🔄 Instalar agora e reiniciar';
+        actionBtn.classList.remove('hidden');
+        actionBtn.disabled = false;
+        actionBtn.onclick = () => window.electronAPI.installUpdate();
+
+        if (modalBackdrop) {
+          if (modalDesc) {
+            modalDesc.textContent = `Download da versão ${info.version || ''} concluído! Deseja instalar e reiniciar o aplicativo agora?`;
+          }
+          confirmActions?.classList.add('hidden');
+          modalProgressWrap?.classList.add('hidden');
+          installActions?.classList.remove('hidden');
+          modalBackdrop.classList.remove('hidden');
+        }
+      } else if (info.status === 'up-to-date' || info.status === 'dev-mode' || info.status === 'error') {
+        statusBox.classList.remove('hidden');
+        actionBtn.classList.add('hidden');
+        progressWrap?.classList.add('hidden');
+        statusText.textContent = info.message || '';
+      }
+    });
+  }
+})();
+</script>
+<!-- Custom Modal Dialog for Edit Title, Edit Number, and Delete Confirmation -->
+<div class="app-dialog-backdrop hidden" id="appDialogBackdrop" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle">
+  <div class="app-dialog-box" id="appDialogBox">
+    <h3 class="app-dialog-title" id="appDialogTitle"></h3>
+    <p class="app-dialog-desc" id="appDialogDesc"></p>
+    <input type="text" class="app-dialog-input hidden" id="appDialogInput" autocomplete="off">
+    <div class="app-dialog-error hidden" id="appDialogError"></div>
+    <div class="app-dialog-actions">
+      <button type="button" class="app-dialog-cancel" id="appDialogCancel">Cancelar</button>
+      <button type="button" class="app-dialog-confirm" id="appDialogConfirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
