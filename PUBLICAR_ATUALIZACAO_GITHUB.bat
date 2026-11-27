@@ -1,3 +1,4 @@
+
 @echo off
 setlocal
 cd /d "%~dp0"
@@ -8,17 +9,18 @@ echo  PUBLICAR ATUALIZACAO - HINARIO ADVENTISTA TAQUARI
 echo ==================================================
 echo.
 echo Antes de continuar:
-echo 1. Altere a versao em package.json (ex.: 0.1.8 para 0.1.9).
+echo 1. Altere a versao em package.json.
+echo    Exemplo: 0.1.8 para 0.1.9.
 echo 2. Salve e feche o package.json.
-echo 3. Configure a variavel GH_TOKEN com um token do GitHub
-echo    que tenha permissao de escrita no repositorio.
+echo 3. Configure a variavel GH_TOKEN com um token do GitHub.
 echo.
-echo Repositorio configurado: iasd-taquari/hinario-adventista-taquari
+echo Repositorio configurado:
+echo victorgravina95-eng/Hin-rtio-Adventista-Taquari
 echo.
 
 if "%GH_TOKEN%"=="" (
   echo ERRO: GH_TOKEN nao esta configurado nesta janela.
-  echo Configure um token do GitHub com permissao para publicar Releases.
+  echo Configure um token do GitHub com permissao de escrita.
   echo Consulte PUBLICAR_ATUALIZACOES.md.
   pause
   exit /b 1
@@ -41,7 +43,8 @@ call npm run dist -- --publish always
 if errorlevel 1 goto erro
 
 echo.
-echo Publicacao solicitada. Confira a Release no GitHub antes de considerar
+echo Publicacao solicitada.
+echo Confira a Release no GitHub antes de considerar
 echo a atualizacao disponivel para os usuarios.
 pause
 exit /b 0
